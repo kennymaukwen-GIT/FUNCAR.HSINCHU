@@ -328,7 +328,8 @@ function carJsonLd(c) {
   if (clean(sp.transmission)) car.vehicleTransmission = sp.transmission;
   if (clean(sp.fuel)) car.fuelType = sp.fuel;
   car.itemCondition = clean(sp.mileage) === '全新' ? 'https://schema.org/NewCondition' : 'https://schema.org/UsedCondition';
-  const priceNum = c.status === 'in-stock' && c.price && /\d/.test(c.price) ? Number(c.price.replace(/[^\d]/g, '')) : null;
+  // 只有完整金額（例如 '$1,880,000' 或 '1880000'）才寫進結構化資料；'4X 萬' 這類區間不寫
+  const priceNum = c.status === 'in-stock' && c.price && /^\s*(NT)?\$?\s*[\d,]+\s*(元)?\s*$/.test(c.price) ? Number(c.price.replace(/[^\d]/g, '')) : null;
   if (priceNum) car.offers = { '@type': 'Offer', price: priceNum, priceCurrency: 'TWD', availability: 'https://schema.org/InStock', seller: { '@id': SITE + '#dealer' } };
   const st = STATUS[c.status];
   const crumbs = {

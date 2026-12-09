@@ -1,5 +1,5 @@
 {
-  "updated": "2026-11-24",
+  "updated": "2026-12-09",
   "dealer": {
     "name": "FUN CAR 貿鑫國際車業",
     "legalName": "貿鑫國際有限公司",
@@ -24,6 +24,82 @@
   },
   "priceNote": "價格為「電洽」的車輛請來電洽詢。",
   "cars": [
+    {
+      "id": "benz-gla250-amg-2015",
+      "url": "https://www.funcar-hsinchu.com.tw/cars/benz-gla250-amg-2015.html",
+      "status": "in-stock",
+      "brand": "Mercedes-Benz",
+      "name": "2015 BENZ GLA250 AMG",
+      "year": "2015",
+      "mileage": null,
+      "mileageKm": null,
+      "exteriorColor": "白",
+      "transmission": "自排",
+      "fuel": "汽油",
+      "origin": null,
+      "location": "新竹",
+      "price": "4X 萬",
+      "images": [
+        "https://www.funcar-hsinchu.com.tw/images/cars/benz/benz-gla250-amg-2015/01.jpg"
+      ]
+    },
+    {
+      "id": "benz-glc300-coupe-white-2025",
+      "url": "https://www.funcar-hsinchu.com.tw/cars/benz-glc300-coupe-white-2025.html",
+      "status": "in-stock",
+      "brand": "Mercedes-Benz",
+      "name": "2025 BENZ GLC300 AMG COUPE",
+      "year": "2025",
+      "mileage": "13,000 公里",
+      "mileageKm": 13000,
+      "exteriorColor": "白",
+      "transmission": "自排",
+      "fuel": "汽油",
+      "origin": null,
+      "location": "新竹",
+      "price": "電洽",
+      "images": [
+        "https://www.funcar-hsinchu.com.tw/images/cars/benz/benz-glc300-coupe-white-2025/01.jpg"
+      ]
+    },
+    {
+      "id": "benz-glc43-amg-white-2026",
+      "url": "https://www.funcar-hsinchu.com.tw/cars/benz-glc43-amg-white-2026.html",
+      "status": "in-stock",
+      "brand": "Mercedes-Benz",
+      "name": "2026 BENZ GLC43 AMG",
+      "year": "2026",
+      "mileage": null,
+      "mileageKm": null,
+      "exteriorColor": "極白",
+      "transmission": "自排",
+      "fuel": "汽油",
+      "origin": null,
+      "location": "新竹",
+      "price": "電洽",
+      "images": [
+        "https://www.funcar-hsinchu.com.tw/images/cars/benz/benz-glc43-amg-white-2026/01.jpg"
+      ]
+    },
+    {
+      "id": "bmw-x1-sdrive20i-2019",
+      "url": "https://www.funcar-hsinchu.com.tw/cars/bmw-x1-sdrive20i-2019.html",
+      "status": "in-stock",
+      "brand": "BMW",
+      "name": "2019 BMW X1 sDrive20i",
+      "year": "2019",
+      "mileage": "68,000 公里",
+      "mileageKm": 68000,
+      "exteriorColor": "雪山白",
+      "transmission": "自排",
+      "fuel": "汽油",
+      "origin": "總代理",
+      "location": "新竹",
+      "price": "電洽",
+      "images": [
+        "https://www.funcar-hsinchu.com.tw/images/cars/bmw/bmw-x1-sdrive20i-2019/01.jpg"
+      ]
+    },
     {
       "id": "landrover-evoque-p200-2024",
       "url": "https://www.funcar-hsinchu.com.tw/cars/landrover-evoque-p200-2024.html",

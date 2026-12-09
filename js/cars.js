@@ -20,6 +20,58 @@ const CARS = [
   // ============ 在店車款 ============
 
   {
+    id: 'benz-gla250-amg-2015',
+    status: 'in-stock',
+    brand: 'benz',
+    title: '2015 BENZ GLA250',
+    subtitle: 'AMG',
+    folder: 'cars/benz/benz-gla250-amg-2015',
+    photos: ['01.jpg'],
+    specs: { year: '2015', mileage: '—', transmission: '自排', fuel: '汽油', location: '新竹', origin: '—', exteriorColor: '白', interiorColor: '—' },
+    price: '4X 萬',
+    fbUrl: 'https://www.facebook.com/share/p/1QsBJ5atiK/',
+  },
+
+  {
+    id: 'benz-glc300-coupe-white-2025',
+    status: 'in-stock',
+    brand: 'benz',
+    title: '2025 BENZ GLC300',
+    subtitle: 'AMG COUPE',
+    folder: 'cars/benz/benz-glc300-coupe-white-2025',
+    photos: ['01.jpg'],
+    specs: { year: '2025', mileage: '13,000 公里', transmission: '自排', fuel: '汽油', location: '新竹', origin: '—', exteriorColor: '白', interiorColor: '—' },
+    price: '電洽',
+    fbUrl: 'https://www.facebook.com/share/p/1CvD5ZyTR4/',
+  },
+
+  {
+    id: 'benz-glc43-amg-white-2026',
+    status: 'in-stock',
+    brand: 'benz',
+    title: '2026 BENZ GLC43',
+    subtitle: 'AMG',
+    folder: 'cars/benz/benz-glc43-amg-white-2026',
+    photos: ['01.jpg'],
+    specs: { year: '2026', mileage: '—', transmission: '自排', fuel: '汽油', location: '新竹', origin: '—', exteriorColor: '極白', interiorColor: '—' },
+    price: '電洽',
+    fbUrl: 'https://www.facebook.com/share/p/1EhrnxY2S4/',
+  },
+
+  {
+    id: 'bmw-x1-sdrive20i-2019',
+    status: 'in-stock',
+    brand: 'bmw',
+    title: '2019 BMW X1',
+    subtitle: 'sDrive20i',
+    folder: 'cars/bmw/bmw-x1-sdrive20i-2019',
+    photos: ['01.jpg'],
+    specs: { year: '2019', mileage: '68,000 公里', transmission: '自排', fuel: '汽油', location: '新竹', origin: '總代理', exteriorColor: '雪山白', interiorColor: '—' },
+    price: '電洽',
+    fbUrl: 'https://www.facebook.com/share/p/1Kor655wyg/',
+  },
+
+  {
     id: 'landrover-evoque-p200-2024',
     status: 'in-stock',
     brand: 'other',
