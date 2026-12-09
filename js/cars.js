@@ -28,7 +28,7 @@ const CARS = [
     folder: 'cars/benz/benz-gla250-amg-2015',
     photos: ['01.jpg'],
     specs: { year: '2015', mileage: '—', transmission: '自排', fuel: '汽油', location: '新竹', origin: '—', exteriorColor: '白', interiorColor: '—' },
-    price: '4X 萬',
+    price: '電洽',
     fbUrl: 'https://www.facebook.com/share/p/1QsBJ5atiK/',
   },
 
