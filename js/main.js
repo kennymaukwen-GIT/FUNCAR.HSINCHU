@@ -629,29 +629,25 @@ function initAutoGlow() {
 }
 document.addEventListener('DOMContentLoaded', () => setTimeout(initAutoGlow, 0));
 
-// 首頁跑馬燈：自動慢速捲動；使用者滑動或滑鼠停留時暫停，放開 0.5 秒後繼續
+// 首頁跑馬燈：自動慢速捲動；使用者滑動或滑鼠停留時暫停，放開 0.5 秒後繼續；內容三份循環
 function initTicker() {
   const box = document.querySelector('.ticker'), track = box && box.querySelector('.ticker-track');
   if (!track || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  const half = () => track.firstElementChild.getBoundingClientRect().width;
-  const dur = (parseFloat(getComputedStyle(track).getPropertyValue('--tk-dur')) || 120) * 2;   // 速度為原本的一半
-  let paused = false, hover = false, timer, last = performance.now(), pos = 0, expected = 0;
+  const half = () => track.children[1].offsetWidth;
+  const dur = (parseFloat(getComputedStyle(track).getPropertyValue('--tk-dur')) || 120) * 2;
+  let paused = false, hover = false, timer, last = performance.now(), pos = half(), expected = pos;
+  box.scrollLeft = pos;
+  const wrap = () => { const h = half(); if (!h) return; let x = box.scrollLeft; if (x < h * 0.5) x += h; else if (x >= h * 1.5) x -= h; if (x !== box.scrollLeft) box.scrollLeft = x; pos = expected = x; };
   const hold = () => { paused = true; clearTimeout(timer); timer = setTimeout(() => { if (!hover) { paused = false; pos = box.scrollLeft; last = performance.now(); } }, 500); };
   ['touchstart', 'touchmove', 'touchend', 'pointerdown', 'pointerup', 'wheel'].forEach(e => box.addEventListener(e, hold, { passive: true }));
-  box.addEventListener('scroll', () => { if (Math.abs(box.scrollLeft - expected) > 2) hold(); }, { passive: true });
+  box.addEventListener('scroll', () => { if (Math.abs(box.scrollLeft - expected) > 2) { hold(); wrap(); } }, { passive: true });
   box.addEventListener('mouseenter', () => { hover = true; paused = true; });
   box.addEventListener('mouseleave', () => { hover = false; hold(); });
   const step = now => {
     const h = half();
     if (h > 0) {
-      if (!paused) {
-        pos += h / dur * (now - last) / 1000;
-        if (pos >= h) pos -= h;
-        expected = pos; box.scrollLeft = pos;
-      } else {
-        if (box.scrollLeft >= h) box.scrollLeft -= h; else if (box.scrollLeft <= 0) box.scrollLeft += h;
-        pos = expected = box.scrollLeft;
-      }
+      if (!paused) { pos += h / dur * (now - last) / 1000; if (pos >= h * 2) pos -= h; expected = pos; box.scrollLeft = pos; }
+      else wrap();
     }
     last = now; requestAnimationFrame(step);
   };

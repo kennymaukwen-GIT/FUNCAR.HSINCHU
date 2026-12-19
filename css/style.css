@@ -2222,3 +2222,9 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
 /* iOS Safari：捲動容器加遮罩會讓卡片內容畫錯位置且無法手滑，改為不用遮罩 */
 .ticker { -webkit-mask-image: none; mask-image: none; -webkit-overflow-scrolling: touch; overscroll-behavior-x: contain; padding-left: 20px; }
 .ticker-track { transform: none; }
+
+/* 跑馬燈標題：方案 1 細線標籤 */
+.ticker-head { align-items: center; gap: 14px; margin-bottom: 18px; flex-wrap: nowrap; }
+.tk-dot { width: 6px; height: 6px; border-radius: 50%; background: #9fe3b4; box-shadow: 0 0 10px #9fe3b4; flex: none; }
+.tk-label { font-family: var(--font-en); font-weight: 300; font-size: 11px; letter-spacing: 6px; color: rgba(255,255,255,.72); white-space: nowrap; }
+.tk-line { flex: 1; height: 1px; background: linear-gradient(90deg, rgba(255,255,255,.35), transparent); }

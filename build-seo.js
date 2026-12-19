@@ -49,7 +49,7 @@ function carCard(car){ return cardHTML(car, false); }
 function tickerHTML(){
   const live = byStatus('in-stock');
   const items = live.map(carCard).join('');
-  return `\n      <div class="ticker-track" style="--tk-dur:${Math.max(60, live.length * 7)}s"><div class="tk-half">${items}</div><div class="tk-half" aria-hidden="true">${items}</div></div>\n    `;
+  return `\n      <div class="ticker-track" style="--tk-dur:${Math.max(60, live.length * 7)}s"><div class="tk-half" aria-hidden="true">${items}</div><div class="tk-half">${items}</div><div class="tk-half" aria-hidden="true">${items}</div></div>\n    `;
 }
 const grid = status => byStatus(status).map(carCard).join('') + '\n    ';
 
@@ -509,7 +509,6 @@ inject('index.html',      'data-showcase="in-stock"', brandCards());
 inject('index.html',      'data-showcase-dots',       brandDots());
 inject('index.html',      'data-car-grid="sold"',     grid('sold'));
 inject('index.html',      'data-ssg="ticker"',        tickerHTML());
-inject('index.html',      'data-ssg="ticker-count"',  `在店現車 ${byStatus('in-stock').length} 台`);
 inject('inventory.html',  'data-car-grid="in-stock"', grid('in-stock'));
 inject('sold.html',       'data-car-grid="sold"',     grid('sold'));
 inject('inventory.html',  'data-ssg="inventory-coming"', grid('coming'));
