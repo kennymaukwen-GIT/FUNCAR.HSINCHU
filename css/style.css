@@ -2231,3 +2231,8 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
 /* 跑馬燈標題：與已售車款區同樣的英文小字＋中文大標 */
 .ticker-head { max-width: none; margin: 0 0 20px; padding: 0 20px; }
 .ticker-head .section-title { margin: 0; }
+/* Safari 對大量 backdrop-filter 會漏畫，跑馬燈內改用不透明度較高的底色取代毛玻璃 */
+.ticker .cc-tag, .ticker .cc-chip, .ticker .cc-go { backdrop-filter: none; -webkit-backdrop-filter: none; }
+.ticker .cc-chip { background: linear-gradient(135deg, rgba(60,62,70,.92), rgba(32,34,40,.92)); }
+.ticker .cc-tag { background: rgba(20,21,25,.78); }
+.ticker .cc-go { background: rgba(255,255,255,.08); }

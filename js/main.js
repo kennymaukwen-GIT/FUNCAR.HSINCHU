@@ -637,6 +637,8 @@ function initTicker() {
   const dur = (parseFloat(getComputedStyle(track).getPropertyValue('--tk-dur')) || 120) * 2;
   let paused = false, hover = false, timer, last = performance.now(), pos = half(), expected = pos;
   box.scrollLeft = pos;
+  const reset = () => { if (paused) return; pos = expected = half(); box.scrollLeft = pos; };
+  window.addEventListener('load', reset, { once: true }); window.addEventListener('resize', reset);
   const wrap = () => { const h = half(); if (!h) return; let x = box.scrollLeft; if (x < h * 0.5) x += h; else if (x >= h * 1.5) x -= h; if (x !== box.scrollLeft) box.scrollLeft = x; pos = expected = x; };
   const hold = () => { paused = true; clearTimeout(timer); timer = setTimeout(() => { if (!hover) { paused = false; pos = box.scrollLeft; last = performance.now(); } }, 500); };
   ['touchstart', 'touchmove', 'touchend', 'pointerdown', 'pointerup', 'wheel'].forEach(e => box.addEventListener(e, hold, { passive: true }));
