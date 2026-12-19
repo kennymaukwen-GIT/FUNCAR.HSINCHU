@@ -629,27 +629,30 @@ function initAutoGlow() {
 }
 document.addEventListener('DOMContentLoaded', () => setTimeout(initAutoGlow, 0));
 
-// 首頁跑馬燈：自動慢速移動 + 手動拖滑，GPU 位移（transform）不捲動容器，避免 iOS 重繪卡頓閃爍；三份內容無縫循環
+// 首頁跑馬燈：自動慢速捲動；使用者滑動或滑鼠停留時暫停，放開 0.5 秒後繼續；內容三份循環
 function initTicker() {
   const box = document.querySelector('.ticker'), track = box && box.querySelector('.ticker-track');
-  if (!track || track.children.length < 3) return;
+  if (!track || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   const half = () => track.children[1].offsetWidth;
   const dur = (parseFloat(getComputedStyle(track).getPropertyValue('--tk-dur')) || 120) * 2;
-  let x = 0, last = performance.now(), dragging = false, startX = 0, startPos = 0, moved = 0, hover = false;
-  const norm = () => { const h = half(); if (!h) return; x = ((x % h) + h) % h; };
-  const draw = () => { track.style.transform = `translate3d(${-half() - x}px,0,0)`; };
+  let paused = false, hover = false, timer, last = performance.now(), pos = half(), expected = pos;
+  box.scrollLeft = pos;
+  const reset = () => { if (paused) return; pos = expected = half(); box.scrollLeft = pos; };
+  window.addEventListener('load', reset, { once: true }); window.addEventListener('resize', reset);
+  const wrap = () => { const h = half(); if (!h) return; let x = box.scrollLeft; if (x < h * 0.5) x += h; else if (x >= h * 1.5) x -= h; if (x !== box.scrollLeft) box.scrollLeft = x; pos = expected = x; };
+  const hold = () => { paused = true; clearTimeout(timer); timer = setTimeout(() => { if (!hover) { paused = false; pos = box.scrollLeft; last = performance.now(); } }, 500); };
+  ['touchstart', 'touchmove', 'touchend', 'pointerdown', 'pointerup', 'wheel'].forEach(e => box.addEventListener(e, hold, { passive: true }));
+  box.addEventListener('scroll', () => { if (Math.abs(box.scrollLeft - expected) > 2) { hold(); wrap(); } }, { passive: true });
+  box.addEventListener('mouseenter', () => { hover = true; paused = true; });
+  box.addEventListener('mouseleave', () => { hover = false; hold(); });
   const step = now => {
     const h = half();
-    if (h > 0 && !dragging && !hover && !matchMedia('(prefers-reduced-motion: reduce)').matches) x += h / dur * (now - last) / 1000;
-    last = now; norm(); draw(); requestAnimationFrame(step);
+    if (h > 0) {
+      if (!paused) { pos += h / dur * (now - last) / 1000; if (pos >= h * 2) pos -= h; expected = pos; box.scrollLeft = pos; }
+      else wrap();
+    }
+    last = now; requestAnimationFrame(step);
   };
-  box.addEventListener('pointerdown', e => { dragging = true; moved = 0; startX = e.clientX; startPos = x; box.setPointerCapture(e.pointerId); });
-  box.addEventListener('pointermove', e => { if (!dragging) return; const dx = e.clientX - startX; moved = Math.max(moved, Math.abs(dx)); x = startPos - dx; norm(); draw(); });
-  const end = () => { dragging = false; last = performance.now(); };
-  box.addEventListener('pointerup', end); box.addEventListener('pointercancel', end);
-  box.addEventListener('click', e => { if (moved > 8) { e.preventDefault(); e.stopPropagation(); } }, true);
-  box.addEventListener('mouseenter', () => hover = true);
-  box.addEventListener('mouseleave', () => { hover = false; last = performance.now(); });
-  draw(); requestAnimationFrame(step);
+  requestAnimationFrame(step);
 }
 document.addEventListener('DOMContentLoaded', initTicker);

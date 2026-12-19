@@ -2236,12 +2236,3 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
 .ticker .cc-chip { background: linear-gradient(135deg, rgba(60,62,70,.92), rgba(32,34,40,.92)); }
 .ticker .cc-tag { background: rgba(20,21,25,.78); }
 .ticker .cc-go { background: rgba(255,255,255,.08); }
-/* iOS Safari：跑馬燈三份內容寬度極大，上下捲頁時整條重繪會變黑。
-   畫面外的卡片跳過渲染、拿掉每張卡的 blur 光暈，減輕重繪負擔（只影響跑馬燈） */
-.ticker .cc-in::before { filter: none; }
-/* 跑馬燈改 GPU 位移：容器不捲動，track 用 transform 移動（只影響跑馬燈） */
-.ticker { overflow: hidden; touch-action: pan-y; cursor: grab; }
-.ticker:active { cursor: grabbing; }
-.ticker-track { will-change: transform; }
-.ticker { user-select: none; -webkit-user-select: none; }
-.ticker img { -webkit-user-drag: none; }
