@@ -2165,7 +2165,7 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
 /* ============================================
    車卡：方案 C 層疊光暈
    ============================================ */
-.car-card.cc { aspect-ratio: auto; overflow: visible; border-radius: 26px; padding: 1px; background: linear-gradient(160deg, rgba(138,159,174,.75) 0%, rgba(138,159,174,.10) 30%, rgba(255,255,255,.04) 60%, rgba(138,159,174,.45) 100%); box-shadow: 0 40px 70px -40px rgba(95,117,133,.55); color: #fff; text-decoration: none; }
+.car-card.cc { aspect-ratio: auto; overflow: visible; border-radius: 26px; padding: 1px; background: linear-gradient(160deg, rgba(255,255,255,.55) 0%, rgba(255,255,255,.08) 30%, rgba(255,255,255,.03) 60%, rgba(255,255,255,.32) 100%); box-shadow: 0 40px 70px -40px rgba(0,0,0,.8); color: #fff; text-decoration: none; }
 .cc-in { position: relative; border-radius: 25px; overflow: hidden; background: linear-gradient(180deg, #16181d 0%, #0d0e11 100%); padding: 12px 12px 0; }
 .cc-in::before { content: ''; position: absolute; left: -20%; right: -20%; top: 38%; height: 60%; background: radial-gradient(closest-side, rgba(200,32,48,.48), rgba(200,32,48,0)); filter: blur(10px); pointer-events: none; }
 .cc-ph { position: relative; aspect-ratio: 1.36 / 1; border-radius: 16px; overflow: hidden; }
@@ -2177,7 +2177,7 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
 .cc-chip > div + div { border-left: 1px solid rgba(255,255,255,.12); }
 .cc-chip b { display: block; font-size: 14px; color: #fff; font-weight: 500; margin-top: 2px; letter-spacing: .5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .cc-txt { position: relative; padding: 20px 14px 22px; display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; }
-.cc-yr { font-family: var(--font-en); font-size: 11px; letter-spacing: 5px; color: #8a9fae; margin-bottom: 7px; }
+.cc-yr { font-family: var(--font-en); font-size: 11px; letter-spacing: 5px; color: rgba(255,255,255,.55); margin-bottom: 7px; }
 .car-card.cc .car-card-title { font-family: var(--font-en); font-weight: 600; font-size: 20px; line-height: 1.35; letter-spacing: .4px; color: #fff; margin: 0; text-shadow: none; }
 .cc-go { flex: none; width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.28); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); font-size: 18px; transition: transform var(--transition), background var(--transition), border-color var(--transition); }
 .car-card.cc:hover .cc-go { background: rgba(255,255,255,.14); border-color: rgba(255,255,255,.5); }
