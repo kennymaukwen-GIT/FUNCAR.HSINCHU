@@ -2219,3 +2219,6 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
 .ticker { overflow-x: auto; overflow-y: hidden; scrollbar-width: none; touch-action: pan-x pan-y; cursor: grab; }
 .ticker::-webkit-scrollbar { display: none; }
 .ticker-track { animation: none !important; }
+/* iOS Safari：捲動容器加遮罩會讓卡片內容畫錯位置且無法手滑，改為不用遮罩 */
+.ticker { -webkit-mask-image: none; mask-image: none; -webkit-overflow-scrolling: touch; overscroll-behavior-x: contain; padding-left: 20px; }
+.ticker-track { transform: none; }
