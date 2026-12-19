@@ -45,16 +45,11 @@ function cardHTML(car, en){
 }
 function carCard(car){ return cardHTML(car, false); }
 
-// 首頁跑馬燈：在店現車的純文字卡，兩份相同內容做無縫循環（第二份 aria-hidden）
+// 首頁跑馬燈：在店現車的車卡（與列表頁同一套車卡），兩份相同內容做無縫循環（第二份 aria-hidden）
 function tickerHTML(){
-  const ok = v => v && v !== '—' && v !== '洽詢';
-  const items = byStatus('in-stock').map(c => {
-    const sp = c.specs || {};
-    const meta = ['里程 ' + (ok(sp.mileage) ? sp.mileage : '洽詢'), '價格 ' + (c.price && c.price !== '電洽' ? c.price : '電洽') + (c.priceBasis ? '（' + c.priceBasis + '）' : ''), ok(sp.origin) ? (sp.origin === '總代理' ? '總代理車' : sp.origin + '車源') : ''].filter(Boolean).join(' ・ ');
-    return `<a class="tk-item" href="${carUrl(c)}"><span class="tk-name">${esc(fullName(c))}</span><span class="tk-meta">${esc(meta)}</span></a>`;
-  }).join('');
-  const n = byStatus('in-stock').length;
-  return `\n      <div class="ticker-track" style="--tk-dur:${Math.max(40, n * 4)}s"><div class="tk-half">${items}</div><div class="tk-half" aria-hidden="true">${items}</div></div>\n    `;
+  const live = byStatus('in-stock');
+  const items = live.map(carCard).join('');
+  return `\n      <div class="ticker-track" style="--tk-dur:${Math.max(60, live.length * 7)}s"><div class="tk-half">${items}</div><div class="tk-half" aria-hidden="true">${items}</div></div>\n    `;
 }
 const grid = status => byStatus(status).map(carCard).join('') + '\n    ';
 
