@@ -2215,3 +2215,7 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
 .tk-meta { font-size: 12px; color: var(--text-secondary); letter-spacing: .5px; }
 @media (prefers-reduced-motion: reduce) { .ticker-track { animation: none; width: auto; } .tk-half { flex-wrap: wrap; padding: 0 20px; } .tk-half[aria-hidden] { display: none; } .ticker { mask-image: none; -webkit-mask-image: none; } }
 .cc-yr { white-space: nowrap; letter-spacing: 4px; }
+/* 跑馬燈改由 JS 捲動：可手動左右滑，滑動時暫停 */
+.ticker { overflow-x: auto; overflow-y: hidden; scrollbar-width: none; touch-action: pan-x pan-y; cursor: grab; }
+.ticker::-webkit-scrollbar { display: none; }
+.ticker-track { animation: none !important; }
