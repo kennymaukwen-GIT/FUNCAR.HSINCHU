@@ -643,6 +643,7 @@ function initTicker() {
   const hold = () => { paused = true; clearTimeout(timer); timer = setTimeout(() => { if (!hover) { wrap(); paused = false; pos = box.scrollLeft; last = performance.now(); } }, 500); };
   ['touchstart', 'touchmove', 'touchend', 'pointerdown', 'pointerup', 'wheel'].forEach(e => box.addEventListener(e, hold, { passive: true }));
   box.addEventListener('scroll', () => { if (Math.abs(box.scrollLeft - expected) > 2) { hold(); wrap(); } }, { passive: true });
+  let pageTimer; window.addEventListener('scroll', () => { paused = true; clearTimeout(pageTimer); pageTimer = setTimeout(() => { if (!hover) { wrap(); paused = false; pos = box.scrollLeft; last = performance.now(); } }, 300); }, { passive: true });
   box.addEventListener('mouseenter', () => { hover = true; paused = true; });
   box.addEventListener('mouseleave', () => { hover = false; hold(); });
   const step = now => {
