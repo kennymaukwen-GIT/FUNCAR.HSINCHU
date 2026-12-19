@@ -2238,5 +2238,4 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
 .ticker .cc-go { background: rgba(255,255,255,.08); }
 /* iOS Safari：跑馬燈三份內容寬度極大，上下捲頁時整條重繪會變黑。
    畫面外的卡片跳過渲染、拿掉每張卡的 blur 光暈，減輕重繪負擔（只影響跑馬燈） */
-.ticker .car-card.cc { content-visibility: auto; contain-intrinsic-size: 300px 430px; }
 .ticker .cc-in::before { filter: none; }

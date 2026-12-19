@@ -629,31 +629,17 @@ function initAutoGlow() {
 }
 document.addEventListener('DOMContentLoaded', () => setTimeout(initAutoGlow, 0));
 
-// 首頁跑馬燈：自動慢速捲動；使用者滑動或滑鼠停留時暫停，放開 0.5 秒後繼續；內容三份循環
+// 首頁跑馬燈：手動左右滑（原生捲動，不自動跑，避免 iOS 重繪卡頓閃爍）；三份內容，滑近頭尾無縫接回中間份
 function initTicker() {
   const box = document.querySelector('.ticker'), track = box && box.querySelector('.ticker-track');
-  if (!track || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  if (!track || track.children.length < 3) return;
   const half = () => track.children[1].offsetWidth;
-  const dur = (parseFloat(getComputedStyle(track).getPropertyValue('--tk-dur')) || 120) * 2;
-  let paused = false, hover = false, timer, last = performance.now(), pos = half(), expected = pos;
-  box.scrollLeft = pos;
-  const reset = () => { if (paused) return; pos = expected = half(); box.scrollLeft = pos; };
-  window.addEventListener('load', reset, { once: true }); window.addEventListener('resize', reset);
-  const wrap = () => { const h = half(); if (!h) return; let x = box.scrollLeft; while (x < h) x += h; while (x >= h * 2) x -= h; if (x !== box.scrollLeft) box.scrollLeft = x; pos = expected = x; };
-  const hold = () => { paused = true; clearTimeout(timer); timer = setTimeout(() => { if (!hover) { wrap(); paused = false; pos = box.scrollLeft; last = performance.now(); } }, 500); };
-  ['touchstart', 'touchmove', 'touchend', 'pointerdown', 'pointerup', 'wheel'].forEach(e => box.addEventListener(e, hold, { passive: true }));
-  box.addEventListener('scroll', () => { if (Math.abs(box.scrollLeft - expected) > 2) { hold(); wrap(); } }, { passive: true });
-  let pageTimer; window.addEventListener('scroll', () => { paused = true; clearTimeout(pageTimer); pageTimer = setTimeout(() => { if (!hover) { wrap(); paused = false; pos = box.scrollLeft; last = performance.now(); } }, 300); }, { passive: true });
-  box.addEventListener('mouseenter', () => { hover = true; paused = true; });
-  box.addEventListener('mouseleave', () => { hover = false; hold(); });
-  const step = now => {
-    const h = half();
-    if (h > 0) {
-      if (!paused) { pos += h / dur * (now - last) / 1000; while (pos >= h * 2) pos -= h; while (pos < h) pos += h; expected = pos; box.scrollLeft = pos; }
-      else wrap();
-    }
-    last = now; requestAnimationFrame(step);
-  };
-  requestAnimationFrame(step);
+  let timer;
+  const wrap = () => { const h = half(); if (!h) return; let x = box.scrollLeft; while (x < h) x += h; while (x >= h * 2) x -= h; if (x !== box.scrollLeft) box.scrollLeft = x; };
+  const settle = () => { clearTimeout(timer); timer = setTimeout(wrap, 120); };
+  box.scrollLeft = half();
+  window.addEventListener('load', () => { box.scrollLeft = half(); }, { once: true });
+  box.addEventListener('scroll', settle, { passive: true });
+  box.addEventListener('touchend', settle, { passive: true });
 }
 document.addEventListener('DOMContentLoaded', initTicker);
