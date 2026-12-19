@@ -2228,3 +2228,6 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
 .tk-dot { width: 6px; height: 6px; border-radius: 50%; background: #9fe3b4; box-shadow: 0 0 10px #9fe3b4; flex: none; }
 .tk-label { font-family: var(--font-en); font-weight: 300; font-size: 11px; letter-spacing: 6px; color: rgba(255,255,255,.72); white-space: nowrap; }
 .tk-line { flex: 1; height: 1px; background: linear-gradient(90deg, rgba(255,255,255,.35), transparent); }
+/* 跑馬燈標題：與已售車款區同樣的英文小字＋中文大標 */
+.ticker-head { max-width: none; margin: 0 0 20px; padding: 0 20px; }
+.ticker-head .section-title { margin: 0; }
