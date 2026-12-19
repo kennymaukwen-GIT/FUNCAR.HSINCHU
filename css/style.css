@@ -2179,6 +2179,7 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
 .cc-txt { position: relative; padding: 20px 14px 22px; display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; }
 .cc-yr { font-family: var(--font-en); font-size: 11px; letter-spacing: 5px; color: #8a9fae; margin-bottom: 7px; }
 .car-card.cc .car-card-title { font-family: var(--font-en); font-weight: 600; font-size: 20px; line-height: 1.35; letter-spacing: .4px; color: #fff; margin: 0; text-shadow: none; }
-.cc-go { flex: none; width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; background: linear-gradient(135deg, #7a93a3, #44525d); box-shadow: 0 8px 20px -6px rgba(122,147,163,.7); font-size: 18px; transition: transform var(--transition); }
+.cc-go { flex: none; width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.28); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); font-size: 18px; transition: transform var(--transition), background var(--transition), border-color var(--transition); }
+.car-card.cc:hover .cc-go { background: rgba(255,255,255,.14); border-color: rgba(255,255,255,.5); }
 .car-card.cc:hover .cc-go { transform: translateX(3px); }
 @media (max-width: 640px) { .car-card.cc .car-card-title { font-size: 18px; } .cc-chip b { font-size: 13px; } }
