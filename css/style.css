@@ -1454,7 +1454,7 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
   border-bottom: none;
   transition: background 2s ease;
 }
-.finder.is-active { background: #fff; }
+.finder.is-active { background: var(--bg-primary); }
 .finder-boxes {
   flex: 1;
   display: flex;
@@ -2187,3 +2187,6 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
 .car-card.cc { display: flex; flex-direction: column; }
 .car-card.cc .cc-in { flex: 1; display: flex; flex-direction: column; }
 .car-card.cc .cc-txt { margin-top: auto; }
+/* 首頁三格入口：黑底背景上，沒有照片的格子用漸層與細框做出層次 */
+.finder-box { border: 1px solid rgba(255,255,255,.10); }
+.finder-box:not(.finder-box-about):not(.finder-box-inventory) { background: linear-gradient(160deg, #1a1c21 0%, #0d0e11 100%); }
