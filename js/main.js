@@ -598,3 +598,33 @@ function applyInventoryQueryFilter() {
   const tab = document.querySelector(`.filter-tab[data-filter="${brand}"]`);
   if (tab) tab.click();
 }
+
+// 車卡光暈自動配色：分析照片中間車身區域的主要顏色；看不出明顯顏色時保留外觀文字的預設
+function autoGlow(img) {
+  try {
+    const c = document.createElement('canvas'), W = 48, H = 32; c.width = W; c.height = H;
+    const x = c.getContext('2d', { willReadFrequently: true });
+    const sw = img.naturalWidth, sh = img.naturalHeight; if (!sw) return;
+    x.drawImage(img, sw * .18, sh * .38, sw * .64, sh * .46, 0, 0, W, H);
+    const d = x.getImageData(0, 0, W, H).data, bins = Array.from({ length: 12 }, () => [0, 0, 0, 0]);
+    let n = 0;
+    for (let i = 0; i < d.length; i += 4) {
+      const r = d[i] / 255, g = d[i + 1] / 255, b = d[i + 2] / 255, mx = Math.max(r, g, b), mn = Math.min(r, g, b), s = mx ? (mx - mn) / mx : 0;
+      n++;
+      if (s < .4 || mx < .25) continue;
+      let h = mx === r ? ((g - b) / (mx - mn)) % 6 : mx === g ? (b - r) / (mx - mn) + 2 : (r - g) / (mx - mn) + 4;
+      const k = Math.floor(((h * 60 + 360) % 360) / 30), w = s * mx, B = bins[k];
+      B[0] += d[i] * w; B[1] += d[i + 1] * w; B[2] += d[i + 2] * w; B[3] += w;
+    }
+    const top = bins.reduce((a, b) => (b[3] > a[3] ? b : a));
+    if (top[3] / n < .06) return;
+    const card = img.closest('.car-card.cc');
+    if (card) card.style.setProperty('--glow', `rgba(${Math.round(top[0] / top[3])},${Math.round(top[1] / top[3])},${Math.round(top[2] / top[3])},.5)`);
+  } catch (e) {}
+}
+function initAutoGlow() {
+  document.querySelectorAll('.car-card.cc img.car-card-img').forEach(img => {
+    if (img.complete && img.naturalWidth) autoGlow(img); else img.addEventListener('load', () => autoGlow(img), { once: true });
+  });
+}
+document.addEventListener('DOMContentLoaded', () => setTimeout(initAutoGlow, 0));

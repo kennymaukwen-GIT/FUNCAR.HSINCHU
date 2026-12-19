@@ -2183,3 +2183,7 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
 .car-card.cc:hover .cc-go { background: rgba(255,255,255,.14); border-color: rgba(255,255,255,.5); }
 .car-card.cc:hover .cc-go { transform: translateX(3px); }
 @media (max-width: 640px) { .car-card.cc .car-card-title { font-size: 18px; } .cc-chip b { font-size: 13px; } }
+/* 車卡被拉高時（輪播、同列不同高），內層一起填滿，不露出外框底色 */
+.car-card.cc { display: flex; flex-direction: column; }
+.car-card.cc .cc-in { flex: 1; display: flex; flex-direction: column; }
+.car-card.cc .cc-txt { margin-top: auto; }
