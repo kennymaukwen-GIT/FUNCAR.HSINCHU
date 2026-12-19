@@ -45,11 +45,11 @@ function cardHTML(car, en){
 }
 function carCard(car){ return cardHTML(car, false); }
 
-// 首頁跑馬燈：在店現車的車卡（與列表頁同一套車卡），兩份相同內容做無縫循環（第二份 aria-hidden）
+// 首頁跑馬燈：在店現車的車卡（與列表頁同一套車卡），只放一份，有頭有尾
 function tickerHTML(){
   const live = byStatus('in-stock');
   const items = live.map(carCard).join('');
-  return `\n      <div class="ticker-track" style="--tk-dur:${Math.max(60, live.length * 7)}s"><div class="tk-half" aria-hidden="true">${items}</div><div class="tk-half">${items}</div><div class="tk-half" aria-hidden="true">${items}</div></div>\n    `;
+  return `\n      <div class="ticker-track" style="--tk-dur:${Math.max(60, live.length * 7)}s"><div class="tk-half">${items}</div></div>\n    `;
 }
 const grid = status => byStatus(status).map(carCard).join('') + '\n    ';
 
