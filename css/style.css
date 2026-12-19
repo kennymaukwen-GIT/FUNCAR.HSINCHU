@@ -2196,3 +2196,18 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
 .showcase .showcase-dot { background: rgba(255,255,255,0.3); }
 .showcase .showcase-dot.active { background: #fff; }
 .showcase .discover-link { color: #fff; border-bottom-color: #fff; }
+
+/* 首頁在店現車跑馬燈 */
+.ticker-sec { background: #000; padding: 36px 0 40px; border-top: 1px solid var(--border); }
+.ticker-head { max-width: var(--max-width); margin: 0 auto 20px; padding: 0 20px; display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap; }
+.ticker-title { font-weight: 300; font-size: clamp(22px, 3vw, 30px); margin-top: 10px; color: #fff; }
+.ticker { overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent); mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent); }
+.ticker-track { display: flex; width: max-content; animation: tk var(--tk-dur, 90s) linear infinite; }
+.ticker:hover .ticker-track { animation-play-state: paused; }
+.tk-half { display: flex; gap: 14px; padding-right: 14px; }
+@keyframes tk { to { transform: translateX(-50%); } }
+.tk-item { flex: none; display: flex; flex-direction: column; gap: 5px; padding: 14px 20px; border-radius: 14px; border: 1px solid rgba(255,255,255,.12); background: linear-gradient(135deg, rgba(255,255,255,.09), rgba(255,255,255,.03)); color: #fff; text-decoration: none; white-space: nowrap; transition: border-color var(--transition), background var(--transition); }
+.tk-item:hover { border-color: rgba(255,255,255,.35); background: rgba(255,255,255,.12); }
+.tk-name { font-family: var(--font-en); font-weight: 600; font-size: 15px; letter-spacing: .3px; }
+.tk-meta { font-size: 12px; color: var(--text-secondary); letter-spacing: .5px; }
+@media (prefers-reduced-motion: reduce) { .ticker-track { animation: none; width: auto; } .tk-half { flex-wrap: wrap; padding: 0 20px; } .tk-half[aria-hidden] { display: none; } .ticker { mask-image: none; -webkit-mask-image: none; } }

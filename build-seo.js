@@ -44,6 +44,18 @@ function cardHTML(car, en){
       </a>`;
 }
 function carCard(car){ return cardHTML(car, false); }
+
+// 首頁跑馬燈：在店現車的純文字卡，兩份相同內容做無縫循環（第二份 aria-hidden）
+function tickerHTML(){
+  const ok = v => v && v !== '—' && v !== '洽詢';
+  const items = byStatus('in-stock').map(c => {
+    const sp = c.specs || {};
+    const meta = ['里程 ' + (ok(sp.mileage) ? sp.mileage : '洽詢'), '價格 ' + (c.price && c.price !== '電洽' ? c.price : '電洽') + (c.priceBasis ? '（' + c.priceBasis + '）' : ''), ok(sp.origin) ? (sp.origin === '總代理' ? '總代理車' : sp.origin + '車源') : ''].filter(Boolean).join(' ・ ');
+    return `<a class="tk-item" href="${carUrl(c)}"><span class="tk-name">${esc(fullName(c))}</span><span class="tk-meta">${esc(meta)}</span></a>`;
+  }).join('');
+  const n = byStatus('in-stock').length;
+  return `\n      <div class="ticker-track" style="--tk-dur:${Math.max(40, n * 4)}s"><div class="tk-half">${items}</div><div class="tk-half" aria-hidden="true">${items}</div></div>\n    `;
+}
 const grid = status => byStatus(status).map(carCard).join('') + '\n    ';
 
 // ============================================================
@@ -313,7 +325,9 @@ function carJsonLd(c) {
   car.itemCondition = clean(sp.mileage) === '全新' ? 'https://schema.org/NewCondition' : 'https://schema.org/UsedCondition';
   // 只有完整金額（例如 '$1,880,000' 或 '1880000'）才寫進結構化資料；'4X 萬' 這類區間不寫
   const priceNum = c.status === 'in-stock' && c.price && /^\s*(NT)?\$?\s*[\d,]+\s*(元)?\s*$/.test(c.price) ? Number(c.price.replace(/[^\d]/g, '')) : null;
-  if (priceNum) car.offers = { '@type': 'Offer', price: priceNum, priceCurrency: 'TWD', availability: 'https://schema.org/InStock', seller: { '@id': SITE + '#dealer' } };
+  const offer = { '@type': 'Offer', priceCurrency: 'TWD', availability: c.status === 'sold' ? 'https://schema.org/SoldOut' : c.status === 'coming' ? 'https://schema.org/PreOrder' : 'https://schema.org/InStock', seller: { '@id': SITE + '#dealer' } };
+  if (priceNum) offer.price = priceNum;
+  car.offers = offer;
   const st = STATUS[c.status];
   const crumbs = {
     '@context': 'https://schema.org',
@@ -499,6 +513,8 @@ console.log('SSG 預渲染中…');
 inject('index.html',      'data-showcase="in-stock"', brandCards());
 inject('index.html',      'data-showcase-dots',       brandDots());
 inject('index.html',      'data-car-grid="sold"',     grid('sold'));
+inject('index.html',      'data-ssg="ticker"',        tickerHTML());
+inject('index.html',      'data-ssg="ticker-count"',  `在店現車 ${byStatus('in-stock').length} 台`);
 inject('inventory.html',  'data-car-grid="in-stock"', grid('in-stock'));
 inject('sold.html',       'data-car-grid="sold"',     grid('sold'));
 inject('inventory.html',  'data-ssg="inventory-coming"', grid('coming'));
