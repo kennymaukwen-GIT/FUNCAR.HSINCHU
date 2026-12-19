@@ -639,8 +639,8 @@ function initTicker() {
   box.scrollLeft = pos;
   const reset = () => { if (paused) return; pos = expected = half(); box.scrollLeft = pos; };
   window.addEventListener('load', reset, { once: true }); window.addEventListener('resize', reset);
-  const wrap = () => { const h = half(); if (!h) return; let x = box.scrollLeft; if (x < h * 0.5) x += h; else if (x >= h * 1.5) x -= h; if (x !== box.scrollLeft) box.scrollLeft = x; pos = expected = x; };
-  const hold = () => { paused = true; clearTimeout(timer); timer = setTimeout(() => { if (!hover) { paused = false; pos = box.scrollLeft; last = performance.now(); } }, 500); };
+  const wrap = () => { const h = half(); if (!h) return; let x = box.scrollLeft; while (x < h) x += h; while (x >= h * 2) x -= h; if (x !== box.scrollLeft) box.scrollLeft = x; pos = expected = x; };
+  const hold = () => { paused = true; clearTimeout(timer); timer = setTimeout(() => { if (!hover) { wrap(); paused = false; pos = box.scrollLeft; last = performance.now(); } }, 500); };
   ['touchstart', 'touchmove', 'touchend', 'pointerdown', 'pointerup', 'wheel'].forEach(e => box.addEventListener(e, hold, { passive: true }));
   box.addEventListener('scroll', () => { if (Math.abs(box.scrollLeft - expected) > 2) { hold(); wrap(); } }, { passive: true });
   box.addEventListener('mouseenter', () => { hover = true; paused = true; });
@@ -648,7 +648,7 @@ function initTicker() {
   const step = now => {
     const h = half();
     if (h > 0) {
-      if (!paused) { pos += h / dur * (now - last) / 1000; if (pos >= h * 2) pos -= h; expected = pos; box.scrollLeft = pos; }
+      if (!paused) { pos += h / dur * (now - last) / 1000; while (pos >= h * 2) pos -= h; while (pos < h) pos += h; expected = pos; box.scrollLeft = pos; }
       else wrap();
     }
     last = now; requestAnimationFrame(step);
