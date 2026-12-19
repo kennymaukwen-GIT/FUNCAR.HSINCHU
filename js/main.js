@@ -141,29 +141,22 @@ function renderCarGrid(selector, status, limit) {
   const statusLabels = { 'in-stock': '在店車款', 'sold': '已售出', 'coming': '即將到港' };
   const statusClass = { 'in-stock': '', 'sold': 'sold', 'coming': 'coming' };
 
+  const BR = { bmw: 'BMW', porsche: 'PORSCHE', benz: 'MERCEDES-BENZ', mini: 'MINI', other: '' };
+  const TAG = { 'in-stock': '在店現車', coming: '即將到港', sold: '成交紀錄' };
+  const ok = v => v && v !== '—' && v !== '洽詢';
   container.innerHTML = cars.map(car => {
-    const firstPhoto = photoUrl(car, 0);
-    const linkable = true;   // 每台車（含已售）都有靜態內頁
-    const href = carUrl(car);
-    const tag = linkable ? 'a' : 'div';
-    const mi = car.specs && car.specs.mileage;
-    const miText = (mi && mi !== '—') ? mi : '洽詢';
-    const priceText = car.status === 'sold' ? '<strong>成交</strong>'
-      : car.status === 'coming' ? '價格：<strong>接受預訂</strong>'
-      : `價格：<strong>${car.price && car.price !== '電洽' ? car.price : '電洽'}</strong>`;
-    const titleFull = car.title + (car.subtitle ? ' ' + car.subtitle : '');
+    const sp = car.specs || {};
+    const name = (car.title + (car.subtitle ? ' ' + car.subtitle : '')).replace(/^\d{4}\s+/, '');
+    const price = car.status === 'sold' ? '已成交' : car.status === 'coming' ? '接受預訂' : (car.price && car.price !== '電洽' ? car.price : '電洽');
+    const yr = [/^\d{4}$/.test(sp.year || '') ? sp.year : '', BR[car.brand]].filter(Boolean).join(' ・ ');
     return `
-      <${tag} ${linkable ? `href="${href}"` : ''} class="car-card" data-brand="${car.brand}">
-        <img class="car-card-img" src="${firstPhoto}" alt="${titleFull}${car.specs && car.specs.exteriorColor && car.specs.exteriorColor !== '—' ? ' ' + car.specs.exteriorColor : ''}" loading="lazy">
-        <div class="car-card-overlay">
-          <div class="car-card-title">${titleFull}</div>
-          <div class="car-card-info">
-            <span>里程：<strong>${miText}</strong></span>
-            <span>${priceText}</span>
-          </div>
+      <a href="${carUrl(car)}" class="car-card cc" data-brand="${car.brand}">
+        <div class="cc-in">
+          <div class="cc-ph"><span class="cc-tag">${TAG[car.status]}</span><img class="car-card-img" src="${photoUrl(car, 0)}" alt="${car.title} ${car.subtitle || ''}" loading="lazy"></div>
+          <div class="cc-chip"><div>里程<b>${ok(sp.mileage) ? sp.mileage : '洽詢'}</b></div><div>外觀<b>${ok(sp.exteriorColor) ? sp.exteriorColor : '洽詢'}</b></div><div>價格<b>${price}</b></div></div>
+          <div class="cc-txt"><div>${yr ? `<div class="cc-yr">${yr}</div>` : ''}<div class="car-card-title">${name}</div></div><span class="cc-go" aria-hidden="true">→</span></div>
         </div>
-      </${tag}>
-    `;
+      </a>`;
   }).join('');
 
   // Update count (if a count element exists)

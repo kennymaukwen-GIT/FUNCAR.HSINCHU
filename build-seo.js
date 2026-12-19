@@ -18,31 +18,29 @@ const byStatus = s => CARS.filter(c => c.status === s);
 const carUrl = car => 'cars/' + car.id + '.html';
 
 const BRAND_ZH = { bmw: 'BMW', porsche: '保時捷', benz: '賓士', mini: 'MINI', other: '進口車' };
-function carCard(car){
-  const href = carUrl(car);
-  const color = car.specs && car.specs.exteriorColor && car.specs.exteriorColor !== '—' ? car.specs.exteriorColor : '';
-  const alt = (car.title + (car.subtitle ? ' ' + car.subtitle : '')) + (color ? ' ' + color : '');
-  const mi = car.specs && car.specs.mileage;
-  const miText = (mi && mi !== '—') ? mi : '洽詢';
-  const priceText = car.status==='sold' ? '<strong>成交</strong>'
-    : car.status==='coming' ? '價格：<strong>接受預訂</strong>'
-    : `價格：<strong>${car.price && car.price!=='電洽' ? esc(car.price) : '電洽'}</strong>`;
-  const titleFull = car.title + (car.subtitle ? ' ' + car.subtitle : '');
-  const link = true;   // 每台車（含已售）都有靜態內頁
-  const open = link ? `<a href="${href}" class="car-card"` : `<div class="car-card"`;
-  const close = link ? '</a>' : '</div>';
+const CARD_BRAND = { bmw: 'BMW', porsche: 'PORSCHE', benz: 'MERCEDES-BENZ', mini: 'MINI', other: '' };
+// 車卡（方案 C 層疊光暈）：照片完整、規格列壓在照片交界、底部年份品牌與車名
+function cardHTML(car, en){
+  const sp = car.specs || {}, ok = v => v && v !== '—' && v !== '洽詢';
+  const name = (car.title + (car.subtitle ? ' ' + car.subtitle : '')).replace(/^\d{4}\s+/, '');
+  const alt = car.title + (car.subtitle ? ' ' + car.subtitle : '') + (ok(sp.exteriorColor) ? ' ' + sp.exteriorColor : '');
+  const mi = ok(sp.mileage) ? (en ? (sp.mileage === '全新' ? 'New' : sp.mileage.replace(/\s*公里/, ' km')) : sp.mileage) : (en ? 'Ask us' : '洽詢');
+  const col = ok(sp.exteriorColor) ? sp.exteriorColor : (en ? 'Ask us' : '洽詢');
+  const price = car.status === 'sold' ? (en ? 'Sold' : '已成交') : car.status === 'coming' ? (en ? 'Pre-order' : '接受預訂')
+    : (car.price && car.price !== '電洽' ? car.price : (en ? 'Call us' : '電洽'));
+  const tag = { 'in-stock': en ? 'In stock' : '在店現車', coming: en ? 'Arriving soon' : '即將到港', sold: en ? 'Sold' : '成交紀錄' }[car.status];
+  const L = en ? ['Mileage', 'Colour', 'Price'] : ['里程', '外觀', '價格'];
+  const yr = [/^\d{4}$/.test(sp.year || '') ? sp.year : '', CARD_BRAND[car.brand]].filter(Boolean).join(' ・ ');
   return `
-      ${open} data-brand="${esc(car.brand)}">
-        <img class="car-card-img" src="${photoUrl(car,0)}" alt="${esc(alt)}" loading="lazy">
-        <div class="car-card-overlay">
-          <div class="car-card-title">${esc(titleFull)}</div>
-          <div class="car-card-info">
-            <span>里程：<strong>${esc(miText)}</strong></span>
-            <span>${priceText}</span>
-          </div>
+      <a href="${carUrl(car)}" class="car-card cc" data-brand="${esc(car.brand)}"${en ? ' hreflang="zh-TW"' : ''}>
+        <div class="cc-in">
+          <div class="cc-ph"><span class="cc-tag">${tag}</span><img class="car-card-img" src="${photoUrl(car,0)}" alt="${esc(alt)}" loading="lazy"></div>
+          <div class="cc-chip"><div>${L[0]}<b>${esc(mi)}</b></div><div>${L[1]}<b>${esc(col)}</b></div><div>${L[2]}<b>${esc(price)}</b></div></div>
+          <div class="cc-txt"><div>${yr ? `<div class="cc-yr">${esc(yr)}</div>` : ''}<div class="car-card-title">${esc(name)}</div></div><span class="cc-go" aria-hidden="true">→</span></div>
         </div>
-      ${close}`;
+      </a>`;
 }
+function carCard(car){ return cardHTML(car, false); }
 const grid = status => byStatus(status).map(carCard).join('') + '\n    ';
 
 // ============================================================
@@ -113,25 +111,7 @@ const guideList = () => GUIDES.filter(g => fs.existsSync(g.file)).map(g => {
 }).join('') + '\n      ';
 
 // 英文頁（en/）用的車卡：頁面有 <base href="../">，連結與照片路徑和中文頁相同
-function enCard(car){
-  const mi = car.specs && car.specs.mileage;
-  const miText = !mi || mi === '—' || mi === '洽詢' ? 'Ask us' : mi === '全新' ? 'New' : mi.replace(/\s*公里/, ' km');
-  const priceText = car.status === 'sold' ? '<strong>Sold</strong>'
-    : car.status === 'coming' ? 'Price: <strong>Pre-order</strong>'
-    : `Price: <strong>${car.price && car.price !== '電洽' ? esc(car.price) : 'Call us'}</strong>`;
-  const titleFull = car.title + (car.subtitle ? ' ' + car.subtitle : '');
-  return `
-      <a href="${carUrl(car)}" class="car-card" data-brand="${esc(car.brand)}" hreflang="zh-TW">
-        <img class="car-card-img" src="${photoUrl(car,0)}" alt="${esc(titleFull)}" loading="lazy">
-        <div class="car-card-overlay">
-          <div class="car-card-title">${esc(titleFull)}</div>
-          <div class="car-card-info">
-            <span>Mileage: <strong>${esc(miText)}</strong></span>
-            <span>${priceText}</span>
-          </div>
-        </div>
-      </a>`;
-}
+function enCard(car){ return cardHTML(car, true); }
 const enGrid = status => byStatus(status).map(enCard).join('') + '\n    ';
 
 const BRAND_SEO_ALT = {

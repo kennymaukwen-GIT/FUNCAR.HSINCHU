@@ -2161,3 +2161,24 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
   .header-call { padding: 6px 12px; font-size: 12px; letter-spacing: 1px; }
   .header-call .call-num { display: none; }
 }
+
+/* ============================================
+   車卡：方案 C 層疊光暈
+   ============================================ */
+.car-card.cc { aspect-ratio: auto; overflow: visible; border-radius: 26px; padding: 1px; background: linear-gradient(160deg, rgba(138,159,174,.75) 0%, rgba(138,159,174,.10) 30%, rgba(255,255,255,.04) 60%, rgba(138,159,174,.45) 100%); box-shadow: 0 40px 70px -40px rgba(95,117,133,.55); color: #fff; text-decoration: none; }
+.cc-in { position: relative; border-radius: 25px; overflow: hidden; background: linear-gradient(180deg, #16181d 0%, #0d0e11 100%); padding: 12px 12px 0; }
+.cc-in::before { content: ''; position: absolute; left: -20%; right: -20%; top: 38%; height: 60%; background: radial-gradient(closest-side, rgba(95,117,133,.38), rgba(95,117,133,0)); filter: blur(10px); pointer-events: none; }
+.cc-ph { position: relative; aspect-ratio: 1.36 / 1; border-radius: 16px; overflow: hidden; }
+.cc-ph::after { content: ''; position: absolute; inset: 0; border-radius: 16px; background: linear-gradient(180deg, rgba(0,0,0,0) 55%, rgba(13,14,17,.55) 100%); border: 1px solid rgba(255,255,255,.08); pointer-events: none; }
+.car-card.cc .car-card-img { position: static; width: 100%; height: 100%; object-fit: cover; display: block; }
+.cc-tag { position: absolute; z-index: 2; top: 14px; left: 14px; font-size: 12px; letter-spacing: 2px; padding: 6px 13px; border-radius: 8px; background: rgba(10,10,11,.45); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border: 1px solid rgba(255,255,255,.16); }
+.cc-chip { position: relative; z-index: 3; margin: -24px 14px 0; display: flex; border-radius: 14px; background: linear-gradient(135deg, rgba(255,255,255,.16), rgba(255,255,255,.05)); backdrop-filter: blur(18px) saturate(140%); -webkit-backdrop-filter: blur(18px) saturate(140%); border: 1px solid rgba(255,255,255,.18); box-shadow: inset 0 1px 0 rgba(255,255,255,.22), 0 14px 30px -14px rgba(0,0,0,.9); }
+.cc-chip > div { flex: 1; min-width: 0; text-align: center; padding: 11px 6px; font-size: 11px; color: rgba(255,255,255,.6); letter-spacing: 1px; }
+.cc-chip > div + div { border-left: 1px solid rgba(255,255,255,.12); }
+.cc-chip b { display: block; font-size: 14px; color: #fff; font-weight: 500; margin-top: 2px; letter-spacing: .5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cc-txt { position: relative; padding: 20px 14px 22px; display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; }
+.cc-yr { font-family: var(--font-en); font-size: 11px; letter-spacing: 5px; color: #8a9fae; margin-bottom: 7px; }
+.car-card.cc .car-card-title { font-family: var(--font-en); font-weight: 600; font-size: 20px; line-height: 1.35; letter-spacing: .4px; color: #fff; margin: 0; text-shadow: none; }
+.cc-go { flex: none; width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; background: linear-gradient(135deg, #7a93a3, #44525d); box-shadow: 0 8px 20px -6px rgba(122,147,163,.7); font-size: 18px; transition: transform var(--transition); }
+.car-card.cc:hover .cc-go { transform: translateX(3px); }
+@media (max-width: 640px) { .car-card.cc .car-card-title { font-size: 18px; } .cc-chip b { font-size: 13px; } }
