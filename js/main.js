@@ -142,6 +142,8 @@ function renderCarGrid(selector, status, limit) {
   const statusClass = { 'in-stock': '', 'sold': 'sold', 'coming': 'coming' };
 
   const BR = { bmw: 'BMW', porsche: 'PORSCHE', benz: 'MERCEDES-BENZ', mini: 'MINI', other: '' };
+  const GLOWS = [[/紅|red/i, 'rgba(205,35,50,.50)'], [/綠|green/i, 'rgba(70,150,95,.48)'], [/灰藍|鼠尾草|sage/i, 'rgba(120,150,150,.45)'], [/藍|blue/i, 'rgba(60,110,200,.48)'], [/黑|墨|black/i, 'rgba(150,155,165,.28)'], [/灰|銀|grey|gray|silver|arroios/i, 'rgba(170,180,190,.32)'], [/白|white/i, 'rgba(235,238,242,.26)'], [/黃|橘|金|gold|yellow|orange/i, 'rgba(210,160,50,.45)']];
+  const glowOf = c => { const m = GLOWS.find(([re]) => re.test(c || '')); return m ? m[1] : 'rgba(170,175,185,.26)'; };
   const TAG = { 'in-stock': '在店現車', coming: '即將到港', sold: '成交紀錄' };
   const ok = v => v && v !== '—' && v !== '洽詢';
   container.innerHTML = cars.map(car => {
@@ -150,7 +152,7 @@ function renderCarGrid(selector, status, limit) {
     const price = car.status === 'sold' ? '已成交' : car.status === 'coming' ? '接受預訂' : (car.price && car.price !== '電洽' ? car.price : '電洽');
     const yr = [/^\d{4}$/.test(sp.year || '') ? sp.year : '', BR[car.brand]].filter(Boolean).join(' ・ ');
     return `
-      <a href="${carUrl(car)}" class="car-card cc" data-brand="${car.brand}">
+      <a href="${carUrl(car)}" class="car-card cc" style="--glow:${glowOf(sp.exteriorColor)}" data-brand="${car.brand}">
         <div class="cc-in">
           <div class="cc-ph"><span class="cc-tag">${TAG[car.status]}</span><img class="car-card-img" src="${photoUrl(car, 0)}" alt="${car.title} ${car.subtitle || ''}" loading="lazy"></div>
           <div class="cc-chip"><div>里程<b>${ok(sp.mileage) ? sp.mileage : '洽詢'}</b></div><div>外觀<b>${ok(sp.exteriorColor) ? sp.exteriorColor : '洽詢'}</b></div><div>價格<b>${price}</b></div></div>

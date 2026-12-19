@@ -18,6 +18,9 @@ const byStatus = s => CARS.filter(c => c.status === s);
 const carUrl = car => 'cars/' + car.id + '.html';
 
 const BRAND_ZH = { bmw: 'BMW', porsche: '保時捷', benz: '賓士', mini: 'MINI', other: '進口車' };
+// 車卡光暈顏色：依外觀顏色文字對應
+const GLOWS = [[/紅|red/i, 'rgba(205,35,50,.50)'], [/綠|green/i, 'rgba(70,150,95,.48)'], [/灰藍|鼠尾草|sage/i, 'rgba(120,150,150,.45)'], [/藍|blue/i, 'rgba(60,110,200,.48)'], [/黑|墨|black/i, 'rgba(150,155,165,.28)'], [/灰|銀|grey|gray|silver|arroios/i, 'rgba(170,180,190,.32)'], [/白|white/i, 'rgba(235,238,242,.26)'], [/黃|橘|金|gold|yellow|orange/i, 'rgba(210,160,50,.45)']];
+const glowOf = c => { const m = GLOWS.find(([re]) => re.test(c || '')); return m ? m[1] : 'rgba(170,175,185,.26)'; };
 const CARD_BRAND = { bmw: 'BMW', porsche: 'PORSCHE', benz: 'MERCEDES-BENZ', mini: 'MINI', other: '' };
 // 車卡（方案 C 層疊光暈）：照片完整、規格列壓在照片交界、底部年份品牌與車名
 function cardHTML(car, en){
@@ -32,7 +35,7 @@ function cardHTML(car, en){
   const L = en ? ['Mileage', 'Colour', 'Price'] : ['里程', '外觀', '價格'];
   const yr = [/^\d{4}$/.test(sp.year || '') ? sp.year : '', CARD_BRAND[car.brand]].filter(Boolean).join(' ・ ');
   return `
-      <a href="${carUrl(car)}" class="car-card cc" data-brand="${esc(car.brand)}"${en ? ' hreflang="zh-TW"' : ''}>
+      <a href="${carUrl(car)}" class="car-card cc" style="--glow:${glowOf(sp.exteriorColor)}" data-brand="${esc(car.brand)}"${en ? ' hreflang="zh-TW"' : ''}>
         <div class="cc-in">
           <div class="cc-ph"><span class="cc-tag">${tag}</span><img class="car-card-img" src="${photoUrl(car,0)}" alt="${esc(alt)}" loading="lazy"></div>
           <div class="cc-chip"><div>${L[0]}<b>${esc(mi)}</b></div><div>${L[1]}<b>${esc(col)}</b></div><div>${L[2]}<b>${esc(price)}</b></div></div>
