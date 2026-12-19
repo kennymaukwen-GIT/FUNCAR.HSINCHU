@@ -629,17 +629,27 @@ function initAutoGlow() {
 }
 document.addEventListener('DOMContentLoaded', () => setTimeout(initAutoGlow, 0));
 
-// 首頁跑馬燈：手動左右滑（原生捲動，不自動跑，避免 iOS 重繪卡頓閃爍）；三份內容，滑近頭尾無縫接回中間份
+// 首頁跑馬燈：自動慢速移動 + 手動拖滑，GPU 位移（transform）不捲動容器，避免 iOS 重繪卡頓閃爍；三份內容無縫循環
 function initTicker() {
   const box = document.querySelector('.ticker'), track = box && box.querySelector('.ticker-track');
   if (!track || track.children.length < 3) return;
   const half = () => track.children[1].offsetWidth;
-  let timer;
-  const wrap = () => { const h = half(); if (!h) return; let x = box.scrollLeft; while (x < h) x += h; while (x >= h * 2) x -= h; if (x !== box.scrollLeft) box.scrollLeft = x; };
-  const settle = () => { clearTimeout(timer); timer = setTimeout(wrap, 120); };
-  box.scrollLeft = half();
-  window.addEventListener('load', () => { box.scrollLeft = half(); }, { once: true });
-  box.addEventListener('scroll', settle, { passive: true });
-  box.addEventListener('touchend', settle, { passive: true });
+  const dur = (parseFloat(getComputedStyle(track).getPropertyValue('--tk-dur')) || 120) * 2;
+  let x = 0, last = performance.now(), dragging = false, startX = 0, startPos = 0, moved = 0, hover = false;
+  const norm = () => { const h = half(); if (!h) return; x = ((x % h) + h) % h; };
+  const draw = () => { track.style.transform = `translate3d(${-half() - x}px,0,0)`; };
+  const step = now => {
+    const h = half();
+    if (h > 0 && !dragging && !hover && !matchMedia('(prefers-reduced-motion: reduce)').matches) x += h / dur * (now - last) / 1000;
+    last = now; norm(); draw(); requestAnimationFrame(step);
+  };
+  box.addEventListener('pointerdown', e => { dragging = true; moved = 0; startX = e.clientX; startPos = x; box.setPointerCapture(e.pointerId); });
+  box.addEventListener('pointermove', e => { if (!dragging) return; const dx = e.clientX - startX; moved = Math.max(moved, Math.abs(dx)); x = startPos - dx; norm(); draw(); });
+  const end = () => { dragging = false; last = performance.now(); };
+  box.addEventListener('pointerup', end); box.addEventListener('pointercancel', end);
+  box.addEventListener('click', e => { if (moved > 8) { e.preventDefault(); e.stopPropagation(); } }, true);
+  box.addEventListener('mouseenter', () => hover = true);
+  box.addEventListener('mouseleave', () => { hover = false; last = performance.now(); });
+  draw(); requestAnimationFrame(step);
 }
 document.addEventListener('DOMContentLoaded', initTicker);
