@@ -2190,3 +2190,9 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
 /* 首頁三格入口：黑底背景上，沒有照片的格子用漸層與細框做出層次 */
 .finder-box { border: 1px solid rgba(255,255,255,.10); }
 .finder-box:not(.finder-box-about):not(.finder-box-inventory) { background: linear-gradient(160deg, #1a1c21 0%, #0d0e11 100%); }
+/* 品牌區背景固定黑色，不隨捲動變色；文字一直用白色以免在黑底上看不見 */
+.showcase, .showcase.is-active { background: #000; }
+.showcase .showcase-title { color: #fff; }
+.showcase .showcase-dot { background: rgba(255,255,255,0.3); }
+.showcase .showcase-dot.active { background: #fff; }
+.showcase .discover-link { color: #fff; border-bottom-color: #fff; }
