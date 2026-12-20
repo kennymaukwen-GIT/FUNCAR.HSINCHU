@@ -634,7 +634,8 @@ function initTicker() {
   const box = document.querySelector('.ticker'), track = box && box.querySelector('.ticker-track');
   if (!track || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   const dur = (parseFloat(getComputedStyle(track).getPropertyValue('--tk-dur')) || 120) * 2;
-  const maxX = () => box.scrollWidth - box.clientWidth;
+  // 終點用最後一台車的位置計算（右側留 20px），不依賴瀏覽器回報的捲動寬度
+  const maxX = () => { const cards = track.querySelectorAll('.car-card'), last = cards[cards.length - 1]; if (!last) return 0; return Math.max(0, Math.min(box.scrollWidth - box.clientWidth, last.offsetLeft + last.offsetWidth + 20 - box.clientWidth)); };
   let paused = false, hover = false, timer, last = performance.now(), pos = 0, expected = 0;
   const hold = () => { paused = true; clearTimeout(timer); timer = setTimeout(() => { if (!hover) { paused = false; pos = box.scrollLeft; last = performance.now(); } }, 500); };
   ['touchstart', 'touchmove', 'touchend', 'pointerdown', 'pointerup', 'wheel'].forEach(e => box.addEventListener(e, hold, { passive: true }));
@@ -647,6 +648,7 @@ function initTicker() {
       pos = Math.min(end, pos + w / dur * (now - last) / 1000);
       expected = pos; box.scrollLeft = pos;
     } else if (paused) { pos = expected = box.scrollLeft; }
+    else if (box.scrollLeft > end + 1) { pos = expected = Math.max(end, box.scrollLeft - Math.max(2, (box.scrollLeft - end) * 0.15)); box.scrollLeft = pos; }   // 滑過頭時慢慢退回最後一台
     last = now; requestAnimationFrame(step);
   };
   requestAnimationFrame(step);

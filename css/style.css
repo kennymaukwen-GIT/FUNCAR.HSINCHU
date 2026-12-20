@@ -2238,3 +2238,5 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
 .ticker .cc-go { background: rgba(255,255,255,.08); }
 /* 跑馬燈頭尾留白對稱：第一台靠左、最後一台靠右各留 20px */
 .ticker .tk-half { padding-right: 20px; }
+/* 跑馬燈軌道：不用 max-content，避免部分瀏覽器把捲動寬度算大 */
+.ticker-track { display: inline-flex; width: auto; }
