@@ -348,9 +348,9 @@ function buildCarPages() {
   <meta name="description" content="${esc(desc)}">
   <link rel="canonical" href="${url}">
   <meta name="robots" content="index, follow, max-image-preview:large">
-  <link rel="icon" href="/favicon.ico" sizes="48x48">
-  <link rel="icon" type="image/png" sizes="192x192" href="/images/favicon-192.png">
-  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="icon" href="/favicon.ico?v=2" sizes="48x48">
+  <link rel="icon" type="image/png" sizes="192x192" href="/images/favicon-192.png?v=2">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="FUN CAR 貿鑫國際車業">
   <meta property="og:locale" content="zh_TW">
