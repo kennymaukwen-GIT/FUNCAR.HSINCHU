@@ -2240,3 +2240,11 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
 .ticker .tk-half { padding-right: 20px; }
 /* 跑馬燈軌道：不用 max-content，避免部分瀏覽器把捲動寬度算大 */
 .ticker-track { display: inline-flex; width: auto; }
+
+/* Desktop: three finder boxes side by side, portrait */
+@media (min-width: 900px) {
+  .finder { min-height: auto; padding: 56px 40px; }
+  .finder-boxes { flex-direction: row; gap: 24px; max-width: 1400px; margin: 0 auto; width: 100%; }
+  .finder-box { aspect-ratio: 3 / 4; min-height: 0; padding: 32px; }
+  .finder-box-title { font-size: 28px; }
+}
