@@ -99,6 +99,32 @@ function injectLd(file, key, json) {
   fs.writeFileSync(file, s);
   console.log('  baked', file.padEnd(16), 'ld:' + key);
 }
+// 在店車款頁：依品牌列出現車的文字（不跑 JavaScript 的機器人也讀得到）
+const BRAND_ASK = [
+  ['benz', '新竹哪裡看得到二手賓士？', '賓士'],
+  ['mini', '想看 MINI 實車？', ' MINI'],
+  ['porsche', '新竹哪裡看得到二手保時捷？', '保時捷'],
+  ['bmw', '新竹哪裡看得到二手 BMW？', ' BMW'],
+];
+function carLine(c) {
+  const sp = c.specs || {}, extra = [];
+  if (/^[\d,]+ 公里$/.test(sp.mileage || '')) extra.push(sp.mileage);
+  if (sp.mileage === '全新') extra.push('全新');
+  if (sp.origin && sp.origin !== '—') extra.push(sp.origin);
+  return `<a href="${carUrl(c)}">${esc(fullName(c).trim())}</a>${extra.length ? `（${esc(extra.join('，'))}）` : ''}`;
+}
+function byBrandHTML() {
+  const live = byStatus('in-stock');
+  const rows = BRAND_ASK.map(([key, ask, zh]) => {
+    const cars = live.filter(c => c.brand === key);
+    return cars.length
+      ? `<p><strong>${ask}</strong>店裡現在有 ${cars.length} 台${zh}：${cars.map(carLine).join('、')}。</p>`
+      : `<p><strong>${ask}</strong>店裡現在沒有${zh}現車，可以<a href="import-guide.html">幫你找指定的車款</a>。</p>`;
+  });
+  const other = live.filter(c => !BRAND_ASK.some(([key]) => key === c.brand));
+  if (other.length) rows.push(`<p><strong>其他品牌：</strong>${other.map(carLine).join('、')}。</p>`);
+  return '\n      ' + rows.join('\n      ') + '\n    ';
+}
 function bakeGuides() {
   for (const g of GUIDES) {
     if (!fs.existsSync(g.file)) { console.log('  SKIP (檔案不存在):', g.file); continue; }
@@ -543,6 +569,8 @@ inject('index.html',      'data-ssg="ticker"',        tickerHTML());
 inject('inventory.html',  'data-car-grid="in-stock"', grid('in-stock'));
 inject('sold.html',       'data-car-grid="sold"',     grid('sold'));
 inject('inventory.html',  'data-ssg="inventory-coming"', grid('coming'));
+inject('inventory.html',  'data-filter-count',        `共 ${byStatus('in-stock').length} 輛`);
+inject('inventory.html',  'data-ssg="inventory-by-brand"', byBrandHTML());
 // 買車頁：台數與挑出來的現車（每個主要品牌先挑有年份和里程的）
 const buyLive = byStatus('in-stock');
 const buyFull = c => /^\d{4}$/.test((c.specs || {}).year || '') && /公里$/.test((c.specs || {}).mileage || '');
