@@ -125,12 +125,19 @@ function byBrandHTML() {
   if (other.length) rows.push(`<p><strong>其他品牌：</strong>${other.map(carLine).join('、')}。</p>`);
   return '\n      ' + rows.join('\n      ') + '\n    ';
 }
+function guideStockNote(g) {
+  const live = guideCars(g, ['in-stock']);
+  return live.length
+    ? `<strong>新竹現在看得到 ${live.length} 台：</strong>${live.map(carLine).join('、')}。每一台在店車都有 Goo 鑑定報告，客人可以看；看車、試駕請先打 <a href="tel:0922782597">0922-782-597</a> 預約。沒有你要的年份或顏色，可以<a href="import-guide.html">請我們幫你找</a>。`
+    : `<strong>新竹現在沒有這款現車。</strong>可以<a href="import-guide.html">請我們幫你找</a>，日本、韓國車源和國內二手車都可以問，請來電 <a href="tel:0922782597">0922-782-597</a>。`;
+}
 function bakeGuides() {
   for (const g of GUIDES) {
     if (!fs.existsSync(g.file)) { console.log('  SKIP (檔案不存在):', g.file); continue; }
     const live = guideCars(g, ['in-stock', 'coming']), sold = guideCars(g, ['sold']);
     inject(g.file, 'data-ssg="guide-in-stock"', live.length ? guideGrid(g, ['in-stock', 'coming'])
-      : `\n      <p class="calc-empty" style="grid-column:1/-1;">目前在店沒有這個車系的現車。可以委託我們代尋，或先看看<a href="inventory.html">其他在店車款</a>。</p>\n    `);
+      : `\n      <p class="calc-empty" style="grid-column:1/-1;">目前在店沒有這個車系的現車。可以<a href="import-guide.html">請我們幫你找</a>，或先看看<a href="inventory.html">其他在店車款</a>。</p>\n    `);
+    inject(g.file, 'data-ssg="guide-stock-note"', guideStockNote(g));
     inject(g.file, 'data-ssg="guide-sold"', guideGrid(g, ['sold']));
     toggleSection(g.file, 'sold', !sold.length);
   }
