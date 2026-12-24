@@ -450,7 +450,7 @@ function renderLatestShowcase(selector) {
   const dotsEl = section ? section.querySelector('[data-showcase-dots]') : null;
 
   track.innerHTML = SHOWCASE_BRANDS.map(b => {
-    const href = b.brand ? `inventory.html?brand=${b.brand}` : 'inventory.html';
+    const href = b.brand ? `inventory.html?brand=${b.brand}` : 'import-guide.html';
     const cls = 'brand-logo' + (b.white ? ' brand-logo--white' : '') + (b.gray ? ' brand-logo--gray' : '') + (b.wide ? ' brand-logo--wide' : '');
     const label = BRAND_SEO_ALT[b.label] || b.label;
     const inner = b.logo
