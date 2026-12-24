@@ -5,7 +5,7 @@
 
 ## 修改網站的固定流程
 
-1. 車輛資料只改 `js/cars.js`。照片放 `images/cars/<品牌>/<車輛id>/`，依顯示順序命名 `01.jpg`、`02.jpg`…，`01.jpg` 是封面。
+1. 車輛資料只改 `js/cars.js`；車頁的馬力、扭力、排氣量、重點配備與完整配備清單改 `data/equipment.json`（以車輛 id 對應，沒有資料的車會顯示一般規格表）。里程以 `js/cars.js` 為準。照片放 `images/cars/<品牌>/<車輛id>/`，依顯示順序命名 `01.jpg`、`02.jpg`…，`01.jpg` 是封面。
 2. 改完執行 `node build-seo.js`。它會更新列表頁車卡、`cars/<id>.html` 車輛靜態頁、關於頁的公司資料表、`sitemap.xml`、`llms.txt`、`inventory.json`。
    - 不要手動修改 `cars/` 底下的 HTML、`sitemap.xml`、`llms.txt`、`inventory.json`，下次建置會被覆蓋。
 3. 改到 `css/style.css`、`js/main.js`、`js/cars.js` 時，把所有 HTML 裡對應的 `?v=` 版本號加 1。
@@ -26,6 +26,7 @@
 
 ## 內容原則
 
+- `data/equipment.json` 的文字會直接顯示給客人看，不要寫「待確認」「FB 原文作」這類內部註記。
 - 車輛規格、價格、車源、鑑定內容只寫有根據的事實。不確定的欄位填 `'—'`，網站會顯示「洽詢」。
 - 「韓規、加規、美規、滿配」這類規格字眼，只有確認該車符合時才能使用。
 - 不要把 Google 或其他平台的評分寫進結構化資料的 aggregateRating 或 review，評分只用一般文字呈現。

@@ -223,6 +223,41 @@ function relatedCars(c) {
   return [...same, ...rest].slice(0, 4);
 }
 
+// 計時塔車頁：配備資料在 data/equipment.json，以車輛 id 對應；沒有資料的車使用一般規格表
+const EQUIPMENT = JSON.parse(fs.readFileSync('data/equipment.json', 'utf8'));
+for (const id of Object.keys(EQUIPMENT)) {
+  if (!CARS.some(c => c.id === id)) throw new Error(`data/equipment.json 的 ${id} 在 js/cars.js 找不到對應車輛`);
+}
+function specsHTML(c, rows) {
+  const e = EQUIPMENT[c.id];
+  if (!e) return `    <div class="detail-specs">
+      <div class="section-eyebrow" style="margin-bottom: 12px;">SPECIFICATIONS</div>
+      <h2 style="font-weight: 200; font-size: 36px;">車輛<strong style="font-weight:600;">規格</strong></h2>
+      <div class="spec-list">
+${rows}
+      </div>
+    </div>`;
+  // 里程以 js/cars.js 為準，cars.js 沒有數字時才用 equipment.json 的 mileage
+  const km = (String((c.specs || {}).mileage || '').match(/^[\d,]+/) || [])[0] || e.mileage;
+  const nums = [[km, '里程 KM'], [e.hp, '馬力 HP'], [e.torque, '扭力 KGM'], [e.cc, '排氣量 CC']]
+    .filter(([val]) => val).map(([val, label]) => `<div><b>${esc(val)}</b><span>${label}</span></div>`).join('');
+  const hl = e.highlights.map(t => `<i>▸</i>${esc(t)}`).join('<br>');
+  const eq = Object.entries(e.equipment).map(([g, items]) => `<h3>${esc(g)}</h3>${items.map(t => esc(t) + '<br>').join('')}`).join('');
+  return `    <section class="tt" style="--ac:${e.accent || '#c1121f'}">
+      <div class="tt-cut"></div>
+      <div class="tt-nums">${nums}</div>
+      <h2 class="tt-h2">重點配備</h2>
+      <div class="tt-hl">${hl}</div>
+      <details class="tt-details"><summary>＋ 完整配備清單</summary>
+      <div class="tt-eq">${eq}</div>
+      <p class="tt-disclaimer">實車配備以原廠規格表及現車為準。</p>
+      <div class="spec-list">
+${rows}
+      </div>
+      </details>
+    </section>`;
+}
+
 function carBody(c) {
   const st = STATUS[c.status];
   const brandZh = BRAND_ZH[c.brand] || '進口車';
@@ -283,13 +318,7 @@ function carBody(c) {
       <p>想比較這個車系的年式、車型差異與看車重點，請看 <a href="${guideOf(c).file}">${esc(guideOf(c).label)}</a>。</p>` : ''}
     </section>
 
-    <div class="detail-specs">
-      <div class="section-eyebrow" style="margin-bottom: 12px;">SPECIFICATIONS</div>
-      <h2 style="font-weight: 200; font-size: 36px;">車輛<strong style="font-weight:600;">規格</strong></h2>
-      <div class="spec-list">
-${rows}
-      </div>
-    </div>
+${specsHTML(c, rows)}
 
     <div class="detail-cta">${cta}</div>
 ${relHtml}

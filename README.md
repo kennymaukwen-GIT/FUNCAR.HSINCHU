@@ -9,6 +9,7 @@
 ├── index.html / inventory.html（含即將到港）/ sold.html / about.html（含聯絡）…   各頁面
 ├── css/style.css          全站樣式
 ├── js/cars.js             ★ 車輛資料庫（新增 / 修改車輛只改這個檔）
+├── data/equipment.json    車頁的馬力、重點配備、完整配備清單（以車輛 id 對應）
 ├── js/main.js             頁面邏輯（卡片、輪播、品牌展示…）
 ├── build-seo.js           SEO 預渲染與自動產生檔案（改完 cars.js 後執行）
 ├── mini-clubman-jcw-guide.html MINI Clubman JCW 購買指南（在店車、成交紀錄由 build-seo.js 自動產生）
