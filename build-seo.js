@@ -107,7 +107,7 @@ const BRAND_ASK = [
   ['bmw', '新竹哪裡看得到二手 BMW？', ' BMW'],
 ];
 function carLine(c) {
-  const sp = c.specs || {}, extra = [];
+  const sp = c.specs || {}, extra = [clean(sp.exteriorColor)].filter(Boolean);
   if (/^[\d,]+ 公里$/.test(sp.mileage || '')) extra.push(sp.mileage);
   if (sp.mileage === '全新') extra.push('全新');
   if (sp.origin && sp.origin !== '—') extra.push(sp.origin);
@@ -128,15 +128,15 @@ function byBrandHTML() {
 function guideStockNote(g) {
   const live = guideCars(g, ['in-stock']);
   return live.length
-    ? `<strong>新竹現在看得到 ${live.length} 台：</strong>${live.map(carLine).join('、')}。每一台在店車都有 Goo 鑑定報告，客人可以看；看車、試駕請先打 <a href="tel:0922782597">0922-782-597</a> 預約。沒有你要的年份或顏色，可以<a href="import-guide.html">請我們幫你找</a>。`
-    : `<strong>新竹現在沒有這款現車。</strong>可以<a href="import-guide.html">請我們幫你找</a>，日本、韓國車源和國內二手車都可以問，請來電 <a href="tel:0922782597">0922-782-597</a>。`;
+    ? `<strong>新竹現在看得到 ${live.length} 台：</strong>${live.map(carLine).join('、')}。每一台在店車都有 Goo 鑑定報告，客人可以看；看車、試駕請先打 <a href="tel:0922782597">0922-782-597</a> 預約。沒有你要的年份或顏色，可以<a href="import-guide.html#sourcing">請我們幫你找</a>。`
+    : `<strong>新竹現在沒有這款現車。</strong>可以<a href="import-guide.html#sourcing">請我們幫你找</a>，日本、韓國車源和國內二手車都可以問，請來電 <a href="tel:0922782597">0922-782-597</a>。`;
 }
 function bakeGuides() {
   for (const g of GUIDES) {
     if (!fs.existsSync(g.file)) { console.log('  SKIP (檔案不存在):', g.file); continue; }
     const live = guideCars(g, ['in-stock', 'coming']), sold = guideCars(g, ['sold']);
     inject(g.file, 'data-ssg="guide-in-stock"', live.length ? guideGrid(g, ['in-stock', 'coming'])
-      : `\n      <p class="calc-empty" style="grid-column:1/-1;">目前在店沒有這個車系的現車。可以<a href="import-guide.html">請我們幫你找</a>，或先看看<a href="inventory.html">其他在店車款</a>。</p>\n    `);
+      : `\n      <p class="calc-empty" style="grid-column:1/-1;">目前在店沒有這個車系的現車。可以<a href="import-guide.html#sourcing">請我們幫你找</a>，或先看看<a href="inventory.html">其他在店車款</a>。</p>\n    `);
     inject(g.file, 'data-ssg="guide-stock-note"', guideStockNote(g));
     inject(g.file, 'data-ssg="guide-sold"', guideGrid(g, ['sold']));
     toggleSection(g.file, 'sold', !sold.length);
@@ -169,7 +169,7 @@ const BRAND_SEO_ALT = {
   'MCLAREN': 'McLaren 麥拉倫進口車',
 };
 const brandCards = () => SHOWCASE_BRANDS.map(b => {
-  const href = b.brand ? `inventory.html?brand=${b.brand}` : 'inventory.html';
+  const href = b.brand ? `inventory.html?brand=${b.brand}` : 'import-guide.html';
   const alt = BRAND_SEO_ALT[b.label] || b.label;
   return `
       <div class="showcase-slide" data-title="${esc(b.label)}">
@@ -202,7 +202,7 @@ const DEALER = {
   tel: '0922782597',
   email: 'michelle@maukwen.com.tw',
   address: '新竹市北區吉羊路22巷55之3號',
-  hours: '24 小時營業，無公休',
+  hours: '24 小時營業，無公休，來之前請先電話預約',
   googleMaps: 'https://maps.app.goo.gl/r1JD8GTU861ZrX2D7',
   googleRating: '5.0',          // Google 商家評分，變動時更新這三行
   googleReviews: 125,
@@ -340,7 +340,7 @@ function carBody(c) {
    .map(([k, val]) => `        <div class="spec-row"><span class="spec-key">${k}</span><span class="spec-val">${val}</span></div>`).join('\n');
 
   const cta = c.status === 'sold'
-    ? `<a href="import-guide.html" class="btn btn-primary">委託客製代尋</a><a href="tel:${DEALER.tel}" class="btn btn-outline">來電洽詢 ${DEALER.phone}</a>`
+    ? `<a href="import-guide.html#sourcing" class="btn btn-primary">委託客製代尋</a><a href="tel:${DEALER.tel}" class="btn btn-outline">來電洽詢 ${DEALER.phone}</a>`
     : `<a href="tel:${DEALER.tel}" class="btn btn-primary">${c.status === 'coming' ? '來電問到港時間' : '來電預約看車'} ${DEALER.phone}</a><a href="https://m.me/100063469527149" target="_blank" rel="noopener" class="btn btn-outline">用 Messenger 詢問</a>`;
 
   const rel = relatedCars(c);
@@ -566,7 +566,7 @@ function buildLlmsTxt() {
 - [成交紀錄](${SITE}sold.html)：歷年成交紀錄
 - [買車・外匯代購](${SITE}import-guide.html)：看現車、從國外找指定的車（日本、韓國車源）、買國內二手車
 - [車款購買指南總覽](${SITE}guides.html)：各車系的世代差異、規格、看車重點，附在店車與成交紀錄
-- [高價收車](${SITE}services.html)：高價收購各式車輛，BMW、賓士、保時捷、MINI 等進口車與其他品牌都可以估價
+- [高價收車](${SITE}services.html)：高價收購各式車輛，BMW、賓士、保時捷、MINI 都可以估價
 - [保養資訊](${SITE}maintenance.html)：進口車保養建議
 - [關於與聯絡](${SITE}about.html)：主要品牌、Goo 鑑定報告、公司資料、地址、電話、地圖
 
@@ -606,10 +606,11 @@ inject('inventory.html',  'data-ssg="inventory-by-brand"', byBrandHTML());
 // 買車頁：台數與挑出來的現車（每個主要品牌先挑有年份和里程的）
 const buyLive = byStatus('in-stock');
 const buyFull = c => /^\d{4}$/.test((c.specs || {}).year || '') && /公里$/.test((c.specs || {}).mileage || '');
-const buyPick = [['benz', 3], ['bmw', 1], ['porsche', 2], ['mini', 2]].flatMap(([b, n]) => buyLive.filter(c => c.brand === b && buyFull(c)).slice(0, n));
+const buyModel = c => fullName(c).trim().replace(/^\d{4}\s+/, '').split(/\s+/)[1];
+const buyPick = [['benz', 5], ['bmw', 2], ['porsche', 2], ['mini', 3]].flatMap(([b, n]) => buyLive.filter(c => c.brand === b && buyFull(c)).filter((c, i, l) => l.findIndex(x => buyModel(x) === buyModel(c)) === i).slice(0, n));
 const buyCount = [['benz', '賓士'], ['bmw', 'BMW'], ['porsche', '保時捷'], ['mini', 'MINI']].map(([b, zh]) => [zh, buyLive.filter(c => c.brand === b).length]).filter(x => x[1]).map(x => x.join(' ') + ' 台').join('、');
 inject('import-guide.html', 'data-ssg="buy-stock-note"', `<strong>現車：</strong><a href="inventory.html">現在在店 ${buyLive.length} 台</a>，其中${buyCount}。`);
-inject('import-guide.html', 'data-ssg="buy-stock"', buyPick.map(c => `\n      <li><a href="${carUrl(c)}">${esc(fullName(c).trim())}</a>：${esc([clean((c.specs || {}).exteriorColor), c.specs.mileage, clean((c.specs || {}).origin)].filter(Boolean).join('，'))}</li>`).join('') + '\n    ');
+inject('import-guide.html', 'data-ssg="buy-stock"', buyPick.map(c => `\n      <li><a href="${carUrl(c)}">${esc(fullName(c).trim().replace(/\s*原廠 CPO 認證/, ''))}</a>：${esc([clean((c.specs || {}).exteriorColor), c.specs.mileage, clean((c.specs || {}).origin)].filter(Boolean).join('，'))}</li>`).join('') + '\n    ');
 inject('about.html',      'data-fact-card',           factCard());
 bakeGuides();
 inject('guides.html',     'data-ssg="guide-list"',    guideList());

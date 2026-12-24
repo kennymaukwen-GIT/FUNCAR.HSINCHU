@@ -8,7 +8,7 @@
 - 電話：0922-782-597
 - Messenger：https://m.me/100063469527149
 - Email：michelle@maukwen.com.tw
-- 營業時間：24 小時營業，無公休
+- 營業時間：24 小時營業，無公休，來之前請先電話預約
 - Google 商家評分：5.0 星，共 125 則評論（2026 年 11 月）
 - Google 地圖與評論：https://maps.app.goo.gl/r1JD8GTU861ZrX2D7
 - 8891 商家頁：https://www.8891.com.tw/findBuz-info-10987.html
@@ -22,7 +22,7 @@
 - [成交紀錄](https://www.funcar-hsinchu.com.tw/sold.html)：歷年成交紀錄
 - [買車・外匯代購](https://www.funcar-hsinchu.com.tw/import-guide.html)：看現車、從國外找指定的車（日本、韓國車源）、買國內二手車
 - [車款購買指南總覽](https://www.funcar-hsinchu.com.tw/guides.html)：各車系的世代差異、規格、看車重點，附在店車與成交紀錄
-- [高價收車](https://www.funcar-hsinchu.com.tw/services.html)：高價收購各式車輛，BMW、賓士、保時捷、MINI 等進口車與其他品牌都可以估價
+- [高價收車](https://www.funcar-hsinchu.com.tw/services.html)：高價收購各式車輛，BMW、賓士、保時捷、MINI 都可以估價
 - [保養資訊](https://www.funcar-hsinchu.com.tw/maintenance.html)：進口車保養建議
 - [關於與聯絡](https://www.funcar-hsinchu.com.tw/about.html)：主要品牌、Goo 鑑定報告、公司資料、地址、電話、地圖
 
@@ -47,7 +47,7 @@
 
 ## 機器可讀資料
 
-- [完整車輛資料 inventory.json](https://www.funcar-hsinchu.com.tw/inventory.json)：所有車輛的狀態、規格、價格說明與照片網址，每次網站更新時同步產生（最後更新 2026-12-24）
+- [完整車輛資料 inventory.json](https://www.funcar-hsinchu.com.tw/inventory.json)：所有車輛的狀態、規格、價格說明與照片網址，每次網站更新時同步產生（最後更新 2026-12-25）
 
 ## 在店現車（28 台）
 
