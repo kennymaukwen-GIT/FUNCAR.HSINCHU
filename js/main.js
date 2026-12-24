@@ -274,17 +274,6 @@ function initFilters() {
   });
 }
 
-// ============================================
-// Contact form handling
-// ============================================
-document.addEventListener('submit', (e) => {
-  const form = e.target;
-  if (form.classList && form.classList.contains('contact-form')) {
-    e.preventDefault();
-    alert('感謝您的訊息！我們將盡快與您聯繫。\n\n如需立即服務，請撥打：0922-782-597');
-    form.reset();
-  }
-});
 
 // Make car card images fill their container nicely
 document.addEventListener('DOMContentLoaded', () => {
