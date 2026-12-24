@@ -219,11 +219,11 @@ function carFacts(c) {
   const sp = c.specs || {};
   const f = [];
   if (clean(sp.year)) f.push(`${sp.year} 年式`);
-  if (clean(sp.exteriorColor)) f.push(`外觀${sp.exteriorColor}`);
+  if (clean(sp.exteriorColor)) f.push(`外觀${spaced(sp.exteriorColor).trimEnd()}`);
   const mi = clean(sp.mileage);
-  if (mi && mi !== '洽詢') f.push(mi === '全新' ? '里程全新' : `里程 ${mi}`);
+  if (mi && mi !== '洽詢') f.push(mi === '全新' ? '全新車' : `里程 ${mi}`);
   if (clean(sp.origin)) f.push(`${sp.origin}車源`);
-  if (clean(sp.transmission) && sp.transmission !== '自排') f.push(`${sp.transmission} 變速箱`);
+  if (clean(sp.transmission) && sp.transmission !== '自排') f.push(`${sp.transmission}變速箱`);
   return f;
 }
 
@@ -233,13 +233,17 @@ function carFacts(c) {
 function carDescription(c) {
   const f = carFacts(c);
   const base = `${fullName(c)}${f.length ? '，' + f.slice(0, 3).join('、') : ''}`;
-  if (c.status === 'sold') return `${base}。FUN CAR 貿鑫國際車業成交紀錄，新竹在地進口外匯車商，可委託客製代尋同款車。`;
+  if (c.status === 'sold') return `${base}。FUN CAR 貿鑫國際車業成交紀錄，新竹在地進口外匯車商，可以幫你找同一款車。`;
   if (c.status === 'coming') return `${base}，即將到港、接受預訂。FUN CAR 貿鑫國際車業，新竹在地進口外匯車商。`;
-  return `${base}，新竹展間現車。FUN CAR 貿鑫國際車業，實車照片與規格一次看，歡迎預約賞車。`;
+  return `${base}，新竹展間現車。FUN CAR 貿鑫國際車業，這台車有 Goo 鑑定報告，客人可以看。看車、試駕請先電話預約 ${DEALER.phone}。`;
 }
 function carTitle(c) {
   const tail = c.status === 'sold' ? '成交紀錄' : c.status === 'coming' ? '即將到港接受預訂' : '新竹展間現車';
-  return `${fullName(c)}｜${tail}－FUN CAR 貿鑫國際車業`;
+  // 標題加中文品牌與顏色：客人會打「賓士」「保時捷」，同款不同色的兩台車標題也不會一樣
+  const col = clean((c.specs || {}).exteriorColor);
+  let name = fullName(c).trim().replace('BENZ', '賓士 BENZ').replace('PORSCHE', '保時捷 PORSCHE');
+  if (col && col !== '洽詢' && !name.includes(col)) name += ' ' + col;
+  return `${name}｜${tail}－FUN CAR 貿鑫國際車業`;
 }
 
 function relatedCars(c) {
@@ -266,7 +270,7 @@ ${rows}
   // 里程以 js/cars.js 為準，cars.js 沒有數字時才用 equipment.json 的 mileage
   const km = (String((c.specs || {}).mileage || '').match(/^[\d,]+/) || [])[0] || e.mileage;
   const nums = [[km, '里程 KM'], [e.hp, '馬力 HP'], [e.torque, '扭力 KGM'], [e.cc, '排氣量 CC']]
-    .filter(([val]) => val).map(([val, label]) => `<div><b>${esc(val)}</b><span>${label}</span></div>`).join('');
+    .filter(([val]) => val && val !== '—').map(([val, label]) => `<div><b>${esc(val)}</b><span>${label}</span></div>`).join('');
   const hl = e.highlights.map(t => `<i>▸</i>${esc(t)}`).join('<br>');
   const eq = Object.entries(e.equipment).map(([g, items]) => `<h3>${esc(g)}</h3>${items.map(t => esc(t) + '<br>').join('')}`).join('');
   return `    <section class="tt" style="--ac:${e.accent || '#c1121f'}">
@@ -289,7 +293,7 @@ function carBody(c) {
   const brandZh = BRAND_ZH[c.brand] || '進口車';
   const name = fullName(c);
   const slides = c.photos.map((_, i) =>
-    `<div class="slide${i === 0 ? ' active' : ''}"><img src="${photoUrl(c, i)}" alt="${esc(name)} ${i === 0 ? 'FUN CAR 新竹展間實拍' : '實車照片 ' + (i + 1)}"${i ? ' loading="lazy"' : ''}></div>`).join('');
+    `<div class="slide${i === 0 ? ' active' : ''}"><img src="${photoUrl(c, i)}" alt="${esc(name)} ${i === 0 && c.status !== 'coming' ? 'FUN CAR 新竹展間實拍' : '實車照片 ' + (i + 1)}"${i ? ' loading="lazy"' : ''}></div>`).join('');
   const dots = c.photos.map((_, i) => `<span class="dot${i === 0 ? ' active' : ''}"></span>`).join('');
   const thumbs = c.photos.map((_, i) => `<div class="thumbnail${i === 0 ? ' active' : ''}"><img src="${photoUrl(c, i)}" alt="" loading="lazy"></div>`).join('');
   const fb = c.fbUrl ? `\n    <div class="detail-fb"><a href="${esc(c.fbUrl)}" target="_blank" rel="noopener" class="btn btn-outline">看更多實拍（Facebook）</a></div>` : '';
@@ -297,23 +301,40 @@ function carBody(c) {
   const f = carFacts(c);
   const lead = `${name}${f.length ? '，' + f.join('、') : ''}`;
   const intro = c.status === 'sold'
-    ? `${lead}，已由 FUN CAR 貿鑫國際車業完成交車，本頁保留為成交紀錄。想找同款或相近規格，可委託我們從海外客製代尋。`
+    ? `${lead}，已由 FUN CAR 貿鑫國際車業完成交車，本頁保留為成交紀錄。`
     : c.status === 'coming'
     ? `${lead}，即將到港，現正接受預訂。到港前可先來電洽詢規格、預訂方式與交車時程。`
-    : `${lead}，目前在 FUN CAR 貿鑫國際車業新竹展間現車展示，歡迎預約賞車或來電 ${DEALER.phone} 洽詢價格。`;
-  const trust = '貿鑫每輛車都由 Goo 官方鑑定專員在店實車鑑定，出具 Goo 鑑定證書。貿鑫的車源以日本、韓國與國內二手車為主。';
+    : `${lead}，目前在 FUN CAR 貿鑫國際車業新竹展間現車展示，可以電話預約看車、試駕：${DEALER.phone}。價格電洽。`;
+  const msg = '<a href="https://m.me/100063469527149" target="_blank" rel="noopener">Messenger</a>';
+  // Goo 鑑定報告只有在店車能寫（老闆 2026-12-24 確認）；即將到港、已售不寫
+  const trust = c.status === 'sold'
+    ? `這台已經賣出。想找同一款，可以幫你找指定的車，日本、韓國車源和國內二手車都可以問，請看<a href="import-guide.html">怎麼找車</a>。現在看得到的車請看<a href="inventory.html">在店現車</a>；手上有同款想賣，請看<a href="services.html">收車方式</a>。`
+    : c.status === 'coming'
+    ? `<strong>這台還沒到店。</strong>到店以後才能看車、試駕，想先問請打 <a href="tel:${DEALER.tel}">${DEALER.phone}</a> 或用 ${msg} 傳訊息。現在就看得到的車，請看<a href="inventory.html">在店現車</a>。`
+    : `<strong>這台車有 Goo 鑑定報告，客人可以看。</strong>`;
+  const before = c.status !== 'in-stock' ? '' : `
+    <section class="detail-intro">
+      <h2>看這台車之前</h2>
+      <p><strong>可以試駕嗎？</strong>可以。看車、試駕都請先打 <a href="tel:${DEALER.tel}">${DEALER.phone}</a> 預約。我們在${DEALER.address}，24 小時營業，無公休。</p>
+      <p><strong>有保固、可以貸款嗎？</strong>保固依車況個案談，有配合貸款，細節都請來電確認。</p>
+      <p><strong>這台不合適，或剛好賣掉了？</strong>可以幫你找指定的車款，日本、韓國車源和國內二手車都可以問。訂金和細節來店談，或用 ${msg} 聯絡。<a href="import-guide.html">看怎麼找車</a></p>
+      <p><strong>手上有車要賣？</strong>各式車輛都收，估價請來電直接與老闆談。<a href="services.html">看收車方式</a></p>
+    </section>
+`;
 
   const sp = c.specs || {};
   const v = x => esc(clean(x) || '洽詢');
   const rows = [
     ['車輛年份', v(sp.year)], ['車輛型號', esc(name)], ['外觀顏色', v(sp.exteriorColor)], ['里程數', v(sp.mileage)],
     ['變速箱', v(sp.transmission)], ['燃料', v(sp.fuel)], ['車源', v(sp.origin)], ['所在地', v(sp.location)],
+    ...(c.status === 'in-stock' ? [['鑑定', 'Goo 鑑定報告，客人可以看']] : []),
     ['車輛狀態', st.state], [c.status === 'in-stock' ? '價格' : '狀態說明', esc(st.price(c))],
-  ].map(([k, val]) => `        <div class="spec-row"><span class="spec-key">${k}</span><span class="spec-val">${val}</span></div>`).join('\n');
+  ].filter(([, val]) => !(c.status === 'sold' && val === '洽詢'))   // 已售車不顯示空白欄位
+   .map(([k, val]) => `        <div class="spec-row"><span class="spec-key">${k}</span><span class="spec-val">${val}</span></div>`).join('\n');
 
   const cta = c.status === 'sold'
     ? `<a href="import-guide.html" class="btn btn-primary">委託客製代尋</a><a href="tel:${DEALER.tel}" class="btn btn-outline">來電洽詢 ${DEALER.phone}</a>`
-    : `<a href="tel:${DEALER.tel}" class="btn btn-primary">來電洽詢 ${DEALER.phone}</a><a href="about.html#contact" class="btn btn-outline">預約賞車</a>`;
+    : `<a href="tel:${DEALER.tel}" class="btn btn-primary">${c.status === 'coming' ? '來電問到港時間' : '來電預約看車'} ${DEALER.phone}</a><a href="https://m.me/100063469527149" target="_blank" rel="noopener" class="btn btn-outline">用 Messenger 詢問</a>`;
 
   const rel = relatedCars(c);
   const relHtml = rel.length ? `
@@ -346,6 +367,7 @@ function carBody(c) {
 
 ${specsHTML(c, rows)}
 
+${before}
     <div class="detail-cta">${cta}</div>
 ${relHtml}
   `;
@@ -365,7 +387,8 @@ function carJsonLd(c) {
     description: carDescription(c),
     image: c.photos.slice(0, 10).map((_, i) => absPhoto(c, i)),
   };
-  if (BRAND_EN[c.brand]) car.brand = { '@type': 'Brand', name: BRAND_EN[c.brand] };
+  const brandName = BRAND_EN[c.brand] || (/RANGE ROVER/i.test(c.title) ? 'Land Rover' : /TESLA/i.test(c.title) ? 'Tesla' : '');
+  if (brandName) car.brand = { '@type': 'Brand', name: brandName };
   if (/^\d{4}$/.test(clean(sp.year) || '')) car.vehicleModelDate = sp.year;
   const mi = mileageNum(c);
   if (mi) car.mileageFromOdometer = { '@type': 'QuantitativeValue', value: mi, unitCode: 'KMT' };

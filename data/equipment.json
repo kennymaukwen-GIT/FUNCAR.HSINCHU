@@ -229,7 +229,7 @@
   "landrover-evoque-p200-2024": {
     "hp": "200",
     "torque": "32.6",
-    "cc": "2.0",
+    "cc": "",
     "highlights": [
       "ACC 主動式定速巡航附 Stop & Go"
     ],
