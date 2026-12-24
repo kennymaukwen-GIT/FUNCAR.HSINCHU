@@ -2189,7 +2189,9 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
 .car-card.cc .cc-txt { margin-top: auto; }
 /* 首頁三格入口：黑底背景上，沒有照片的格子用漸層與細框做出層次 */
 .finder-box { border: 1px solid rgba(255,255,255,.10); }
-.finder-box:not(.finder-box-about):not(.finder-box-inventory) { background: linear-gradient(160deg, #1a1c21 0%, #0d0e11 100%); }
+/* 背景鋪到邊框底下且不重複，避免底邊露出照片頂端的亮線 */
+.finder-box-about, .finder-box-inventory { background-origin: border-box; background-repeat: no-repeat; }
+.finder-box:not(.finder-box-about):not(.finder-box-inventory) { background: linear-gradient(160deg, #1a1c21 0%, #0d0e11 100%) no-repeat border-box; }
 /* 品牌區背景固定黑色，不隨捲動變色；文字一直用白色以免在黑底上看不見 */
 .showcase, .showcase.is-active { background: #000; }
 .showcase .showcase-title { color: #fff; }
