@@ -543,6 +543,13 @@ inject('index.html',      'data-ssg="ticker"',        tickerHTML());
 inject('inventory.html',  'data-car-grid="in-stock"', grid('in-stock'));
 inject('sold.html',       'data-car-grid="sold"',     grid('sold'));
 inject('inventory.html',  'data-ssg="inventory-coming"', grid('coming'));
+// 買車頁：台數與挑出來的現車（每個主要品牌先挑有年份和里程的）
+const buyLive = byStatus('in-stock');
+const buyFull = c => /^\d{4}$/.test((c.specs || {}).year || '') && /公里$/.test((c.specs || {}).mileage || '');
+const buyPick = [['benz', 3], ['bmw', 1], ['porsche', 2], ['mini', 2]].flatMap(([b, n]) => buyLive.filter(c => c.brand === b && buyFull(c)).slice(0, n));
+const buyCount = [['benz', '賓士'], ['bmw', 'BMW'], ['porsche', '保時捷'], ['mini', 'MINI']].map(([b, zh]) => [zh, buyLive.filter(c => c.brand === b).length]).filter(x => x[1]).map(x => x.join(' ') + ' 台').join('、');
+inject('import-guide.html', 'data-ssg="buy-stock-note"', `<strong>現車：</strong><a href="inventory.html">現在在店 ${buyLive.length} 台</a>，其中${buyCount}。`);
+inject('import-guide.html', 'data-ssg="buy-stock"', buyPick.map(c => `\n      <li><a href="${carUrl(c)}">${esc(fullName(c).trim())}</a>：${esc([clean((c.specs || {}).exteriorColor), c.specs.mileage, clean((c.specs || {}).origin)].filter(Boolean).join('，'))}</li>`).join('') + '\n    ');
 inject('about.html',      'data-fact-card',           factCard());
 bakeGuides();
 inject('guides.html',     'data-ssg="guide-list"',    guideList());
