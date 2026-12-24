@@ -474,8 +474,9 @@ function factCard() {
     ['服務項目', '外匯車進口引進、在店現車買賣、二手車估價收購、專員到府收車'],
     ['服務地區', '新竹市、竹北、新竹科學園區周邊，全台可跨區服務'],
     ['主力品牌', 'MINI、Mercedes-Benz／Mercedes-AMG、BMW、Porsche'],
-    ['車況鑑定', 'Goo 官方鑑定專員在店實車鑑定，出具 Goo 鑑定證書'],
-    ['購車保障', '實車實價、第三方權威鑑定認證、無重大事故泡水保證、完整售後保固服務'],
+    ['車況鑑定', '每一台在店車都有 Goo 鑑定報告，客人可以看'],
+    ['保固', '依車況個案談，來電確認'],
+    ['貸款', '有配合貸款，細節來電確認'],
     ['Google 評論', `${DEALER.googleRating} 星，共 ${DEALER.googleReviews} 則評論（${DEALER.googleAsOf}）・<a href="${DEALER.googleMaps}" target="_blank" rel="noopener">在 Google 地圖查看</a>`],
     ['8891 商家頁', `<a href="${DEALER.site8891}" target="_blank" rel="noopener">貿鑫國際有限公司</a>`],
   ];
@@ -543,12 +544,13 @@ function buildLlmsTxt() {
   const sec = (title, s) => byStatus(s).length ? `## ${title}（${byStatus(s).length} 台）\n\n${byStatus(s).map(line).join('\n')}\n` : '';
   const txt = `# FUN CAR 貿鑫國際車業
 
-> 新竹在地進口外匯車商。公司登記名稱貿鑫國際有限公司，統一編號 ${DEALER.taxID}，${DEALER.founded}設立。專營外匯車進口引進、在店現車買賣、二手車估價收購，主力品牌為 MINI、Mercedes-Benz／Mercedes-AMG、BMW、Porsche。車源以日本、韓國與國內二手車為主，每輛車由 Goo 官方鑑定專員在店鑑定。Google 商家評分 ${DEALER.googleRating} 星，共 ${DEALER.googleReviews} 則評論。
+> 新竹在地進口外匯車商。公司登記名稱貿鑫國際有限公司，統一編號 ${DEALER.taxID}，${DEALER.founded}設立。專營外匯車進口引進、在店現車買賣、二手車估價收購，主力品牌為 MINI、Mercedes-Benz／Mercedes-AMG、BMW、Porsche。車源以日本、韓國與國內二手車為主，每一台在店車都有 Goo 鑑定報告，客人可以看。店裡沒有的車，可以代尋、代購指定的車款。高價收購各式車輛。Google 商家評分 ${DEALER.googleRating} 星，共 ${DEALER.googleReviews} 則評論。
 
 ## 公司資料
 
 - 展間地址：${DEALER.address}
 - 電話：${DEALER.phone}
+- Messenger：https://m.me/100063469527149
 - Email：${DEALER.email}
 - 營業時間：${DEALER.hours}
 - Google 商家評分：${DEALER.googleRating} 星，共 ${DEALER.googleReviews} 則評論（${DEALER.googleAsOf}）
@@ -562,11 +564,11 @@ function buildLlmsTxt() {
 - [在店車款](${SITE}inventory.html)：目前在新竹展間的現車
 - [即將到港](${SITE}inventory.html#coming)：在店車款頁下方，已訂購、即將到台的車款，接受預訂
 - [成交紀錄](${SITE}sold.html)：歷年成交紀錄
-- [外匯代購](${SITE}import-guide.html)：日本、韓國車源代購進口流程、費用組成、時程與常見問題
+- [買車・外匯代購](${SITE}import-guide.html)：看現車、從國外找指定的車（日本、韓國車源）、買國內二手車
 - [車款購買指南總覽](${SITE}guides.html)：各車系的世代差異、規格、看車重點，附在店車與成交紀錄
-- [高價收車](${SITE}services.html)：BMW、賓士、保時捷、MINI 等進口車估價收購、換車折抵、寄賣，全台到府看車
+- [高價收車](${SITE}services.html)：高價收購各式車輛，BMW、賓士、保時捷、MINI 等進口車與其他品牌都可以估價
 - [保養資訊](${SITE}maintenance.html)：進口車保養建議
-- [關於與聯絡](${SITE}about.html)：專營車款、Goo 鑑定、公司資料一覽、地址、電話、地圖
+- [關於與聯絡](${SITE}about.html)：主要品牌、Goo 鑑定報告、公司資料、地址、電話、地圖
 
 ## English pages
 
