@@ -169,7 +169,7 @@ const DEALER = {
   tel: '0922782597',
   email: 'michelle@maukwen.com.tw',
   address: '新竹市北區吉羊路22巷55之3號',
-  hours: '週一至週日 06:00–23:00',
+  hours: '24 小時營業，無公休',
   googleMaps: 'https://maps.app.goo.gl/r1JD8GTU861ZrX2D7',
   googleRating: '5.0',          // Google 商家評分，變動時更新這三行
   googleReviews: 125,
@@ -417,7 +417,7 @@ function factCard() {
     ['營業時間', DEALER.hours],
     ['服務項目', '外匯車進口引進、在店現車買賣、二手車估價收購、專員到府收車'],
     ['服務地區', '新竹市、竹北、新竹科學園區周邊，全台可跨區服務'],
-    ['主力品牌', 'MINI、Mercedes-Benz／Mercedes-AMG、Porsche'],
+    ['主力品牌', 'MINI、Mercedes-Benz／Mercedes-AMG、BMW、Porsche'],
     ['車況鑑定', 'Goo 官方鑑定專員在店實車鑑定，出具 Goo 鑑定證書'],
     ['購車保障', '實車實價、第三方權威鑑定認證、無重大事故泡水保證、完整售後保固服務'],
     ['Google 評論', `${DEALER.googleRating} 星，共 ${DEALER.googleReviews} 則評論（${DEALER.googleAsOf}）・<a href="${DEALER.googleMaps}" target="_blank" rel="noopener">在 Google 地圖查看</a>`],
@@ -487,7 +487,7 @@ function buildLlmsTxt() {
   const sec = (title, s) => byStatus(s).length ? `## ${title}（${byStatus(s).length} 台）\n\n${byStatus(s).map(line).join('\n')}\n` : '';
   const txt = `# FUN CAR 貿鑫國際車業
 
-> 新竹在地進口外匯車商。公司登記名稱貿鑫國際有限公司，統一編號 ${DEALER.taxID}，${DEALER.founded}設立。專營外匯車進口引進、在店現車買賣、二手車估價收購，主力品牌為 MINI、Mercedes-Benz／Mercedes-AMG、Porsche。車源以日本、韓國與國內二手車為主，每輛車由 Goo 官方鑑定專員在店鑑定。Google 商家評分 ${DEALER.googleRating} 星，共 ${DEALER.googleReviews} 則評論。
+> 新竹在地進口外匯車商。公司登記名稱貿鑫國際有限公司，統一編號 ${DEALER.taxID}，${DEALER.founded}設立。專營外匯車進口引進、在店現車買賣、二手車估價收購，主力品牌為 MINI、Mercedes-Benz／Mercedes-AMG、BMW、Porsche。車源以日本、韓國與國內二手車為主，每輛車由 Goo 官方鑑定專員在店鑑定。Google 商家評分 ${DEALER.googleRating} 星，共 ${DEALER.googleReviews} 則評論。
 
 ## 公司資料
 
