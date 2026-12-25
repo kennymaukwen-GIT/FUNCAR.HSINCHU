@@ -12,6 +12,7 @@
 ├── data/equipment.json    車頁的馬力、重點配備、完整配備清單（以車輛 id 對應）
 ├── js/main.js             頁面邏輯（卡片、輪播、品牌展示…）
 ├── build-seo.js           SEO 預渲染與自動產生檔案（改完 cars.js 後執行）
+├── used-cars.html         買中古車頁：跑馬燈自動抓 js/cars.js 裡「在店」而且 origin 是「總代理」「國產」或「國內」的車；其他在店車在 import-guide.html
 ├── mini-clubman-jcw-guide.html MINI Clubman JCW 購買指南（在店車、成交紀錄由 build-seo.js 自動產生）
 ├── en/                    英文頁（給竹科外籍人士）：index.html 在店車由 build-seo.js 自動產生
 ├── car-detail.html        車輛內頁的共用模板（本身不收錄，舊網址會轉到 cars/<id>.html）

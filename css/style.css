@@ -2182,7 +2182,7 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
 .cc-go { flex: none; width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.28); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); font-size: 18px; transition: transform var(--transition), background var(--transition), border-color var(--transition); }
 .car-card.cc:hover .cc-go { background: rgba(255,255,255,.14); border-color: rgba(255,255,255,.5); }
 .car-card.cc:hover .cc-go { transform: translateX(3px); }
-@media (max-width: 640px) { .car-card.cc .car-card-title { font-size: 18px; } .cc-chip b { font-size: 13px; } }
+@media (max-width: 640px) { .car-card.cc .car-card-title { font-size: 18px; } .cc-chip > div { padding: 11px 4px; } .cc-chip > div:first-child { flex: 1.35; } .cc-chip b { font-size: 13px; letter-spacing: 0; } }
 /* 車卡被拉高時（輪播、同列不同高），內層一起填滿，不露出外框底色 */
 .car-card.cc { display: flex; flex-direction: column; }
 .car-card.cc .cc-in { flex: 1; display: flex; flex-direction: column; }
@@ -2268,3 +2268,74 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
 .tt-disclaimer{font-size:12px;color:#70747a;margin:16px 0;line-height:1.8}
 /* 車頁介紹文字裡的連結，看得出可以點 */
 .detail-intro a:not(.btn) { color: var(--accent-hover); text-decoration: underline; text-underline-offset: 3px; }
+
+/* 首頁總入口：買外匯車、買中古車、賣車估車 */
+.ways { background: #000; padding: 56px 20px 48px; scroll-margin-top: 60px; }
+.ways-in { max-width: 1400px; margin: 0 auto; }
+.ways-head { font-weight: 300; font-size: clamp(24px, 4vw, 36px); line-height: 1.4; margin-bottom: 24px; }
+.ways-grid { display: grid; gap: 20px; }
+.way { display: flex; flex-direction: column; border: 1px solid rgba(255,255,255,.10); border-radius: 24px; overflow: hidden; background: linear-gradient(160deg, #1a1c21 0%, #0d0e11 100%); scroll-margin-top: 76px; }
+.way-top { position: relative; display: block; overflow: hidden; aspect-ratio: 16 / 9; color: #fff; }
+.way-top img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.way-top::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,.05) 30%, rgba(0,0,0,.78) 100%); }
+.way-top h3 { position: absolute; z-index: 1; left: 22px; right: 22px; bottom: 16px; font-size: 25px; font-weight: 600; letter-spacing: 1px; line-height: 1.35; }
+.way-say { padding: 18px 22px 6px; color: var(--text-primary); line-height: 1.85; font-size: 15.5px; }
+.way-list { list-style: none; margin: 0 22px; padding: 0; flex: 1; }
+.way-list a { display: flex; justify-content: space-between; align-items: center; gap: 12px; min-height: 52px; padding: 12px 0; border-top: 1px solid rgba(255,255,255,.10); color: #fff; font-size: 16px; line-height: 1.5; }
+.way-list li:first-child a { border-top: 0; }
+.way-list a::after { content: '→'; color: var(--accent-hover); flex: none; }
+.way-list a:hover { color: var(--band); }
+.way .btn { margin: 14px 22px 22px; text-align: center; }
+.ways-ask { margin-top: 26px; color: var(--text-secondary); line-height: 1.9; font-size: 15px; }
+.ways-ask a { color: #fff; text-decoration: underline; text-underline-offset: 3px; }
+.hero-actions.three { flex-wrap: wrap; justify-content: center; }
+@media (min-width: 900px) { .ways { padding: 64px 40px 56px; } .ways-grid { grid-template-columns: repeat(3, 1fr); gap: 24px; } .way-top { aspect-ratio: 4 / 3; } .way-top h3 { font-size: 27px; } }
+.ways-more { display: grid; gap: 16px; margin-top: 20px; }
+.more-tile { position: relative; display: flex; align-items: flex-end; min-height: 128px; border: 1px solid rgba(255,255,255,.10); border-radius: 20px; overflow: hidden; color: #fff; }
+.more-tile img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.more-tile::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(0,0,0,.82) 0%, rgba(0,0,0,.35) 100%); }
+.more-tile span { position: relative; z-index: 1; padding: 20px 22px; font-size: 14px; line-height: 1.6; color: rgba(255,255,255,.78); }
+.more-tile b { display: block; font-size: 21px; font-weight: 600; letter-spacing: 1px; color: #fff; }
+@media (min-width: 900px) { .ways-more { grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 24px; } .more-tile { min-height: 168px; } }
+
+/* 內頁最上面的車卡跑馬燈（沿用首頁 .ticker） */
+.cars-first { display: flex; flex-direction: column; reading-flow: flex-visual; }
+.cars-first > * { min-width: 0; }
+.cars-first > .ticker-sec { order: -1; }
+.ticker-sec.inner { scroll-margin-top: 60px; border-bottom: 1px solid var(--border); }
+.ticker-sec.inner .section-title { font-size: clamp(23px, 3.2vw, 34px); line-height: 1.4; }
+/* 標題只在標點後換行，不把詞拆開 */
+.ways-head, .way-top h3, .ticker-sec.inner .section-title { word-break: keep-all; overflow-wrap: anywhere; }
+@media (min-width: 900px) and (max-width: 1199px) { .way-top h3 { font-size: 24px; } }
+/* 手機橫放：三個按鈕排一排，不壓到箭頭和標誌 */
+@media (max-height: 480px) { .hero-scroll { display: none; } .hero-actions.three { flex-direction: row; flex-wrap: nowrap; } .hero-actions.three .btn { width: auto; } }
+/* 開啟「減少動態效果」時仍維持一排可滑動，不要疊成一長串 */
+@media (prefers-reduced-motion: reduce) { .ticker .tk-half { flex-wrap: nowrap; padding: 0 20px 0 0; } .ticker { scrollbar-width: thin; scrollbar-color: rgba(255,255,255,.4) transparent; } }
+.ticker-sec.inner .ticker-head { justify-content: space-between; }
+.tk-more { flex: none; color: #fff; font-size: 14px; text-decoration: underline; text-underline-offset: 4px; }
+.ticker-note { max-width: 980px; padding: 6px 20px 0; color: var(--text-secondary); font-size: 15px; line-height: 1.9; }
+.ticker-empty { padding: 8px 20px 0 0; color: var(--text-primary); line-height: 1.9; }
+.ticker-empty a { color: #fff; text-decoration: underline; text-underline-offset: 3px; }
+.ticker-note a { color: #fff; text-decoration: underline; text-underline-offset: 3px; }
+.ticker-note strong { color: #fff; font-weight: 600; }
+
+/* 服務內容區塊：流程、方式、重點、準備清單 */
+.guide-section.wide .container { max-width: 1200px; }
+.guide-section .steps, .guide-section .cards, .guide-section .ready { list-style: none; padding: 0; margin: 0 0 18px; display: grid; gap: 14px; }
+.steps li, .cards li { margin: 0 !important; border: 1px solid rgba(255,255,255,.10); border-radius: 18px; background: linear-gradient(160deg, #1a1c21 0%, #0d0e11 100%); padding: 20px; font-size: 15px; line-height: 1.8; }
+.steps { counter-reset: s; }
+.steps li { counter-increment: s; position: relative; padding-left: 74px; }
+.steps li::before { content: counter(s); position: absolute; left: 20px; top: 20px; width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center; background: var(--accent); color: #fff; font-family: var(--font-en); font-weight: 600; font-size: 17px; }
+.steps b, .cards b { display: block; color: #fff; font-size: 18px; font-weight: 600; line-height: 1.5; margin-bottom: 6px; }
+.cards .for { display: block; color: var(--band); font-size: 14px; margin-bottom: 8px; }
+.ready li { position: relative; margin: 0 !important; padding: 14px 16px 14px 46px; border-radius: 14px; background: var(--bg-elevated); font-size: 15px; line-height: 1.7; }
+.ready li::before { content: '✓'; position: absolute; left: 18px; top: 14px; color: var(--accent-hover); font-weight: 700; }
+@media (min-width: 760px) { .cards, .ready { grid-template-columns: 1fr 1fr; } .cards.three { grid-template-columns: repeat(3, 1fr); } }
+@media (min-width: 1000px) {
+  .steps { grid-template-columns: repeat(var(--n, 5), 1fr); }
+  .steps li { padding: 76px 18px 20px; }
+  .steps li::before { left: 18px; }
+  .cards { grid-template-columns: repeat(3, 1fr); }
+  .cards.two { grid-template-columns: 1fr 1fr; }
+  .cards:not(.two) li:last-child:nth-child(3n+1) { grid-column: 1 / -1; }
+}

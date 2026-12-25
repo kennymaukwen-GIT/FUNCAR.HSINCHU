@@ -46,8 +46,8 @@ function cardHTML(car, en){
 function carCard(car){ return cardHTML(car, false); }
 
 // 首頁跑馬燈：在店現車的車卡（與列表頁同一套車卡），只放一份，有頭有尾
-function tickerHTML(){
-  const live = byStatus('in-stock');
+function tickerHTML(live = byStatus('in-stock'), empty = ''){
+  if (!live.length) return empty;   // 沒有車時顯示一句話，不留空白
   const items = live.map(carCard).join('');
   return `\n      <div class="ticker-track" style="--tk-dur:${Math.max(60, live.length * 7)}s"><div class="tk-half">${items}</div></div>\n    `;
 }
@@ -106,11 +106,12 @@ const BRAND_ASK = [
   ['porsche', '新竹哪裡看得到二手保時捷？', '保時捷'],
   ['bmw', '新竹哪裡看得到二手 BMW？', ' BMW'],
 ];
+const originText = o => o === '國產' ? '國產車' : `${o}車源`;
 function carLine(c) {
   const sp = c.specs || {}, extra = [clean(sp.exteriorColor)].filter(Boolean);
   if (/^[\d,]+ 公里$/.test(sp.mileage || '')) extra.push(sp.mileage);
   if (sp.mileage === '全新') extra.push('全新');
-  if (sp.origin && sp.origin !== '—') extra.push(sp.origin);
+  if (sp.origin && sp.origin !== '—') extra.push(originText(sp.origin));
   return `<a href="${carUrl(c)}">${esc(fullName(c).trim())}</a>${extra.length ? `（${esc(extra.join('，'))}）` : ''}`;
 }
 function byBrandHTML() {
@@ -229,7 +230,7 @@ function carFacts(c) {
   if (clean(sp.exteriorColor)) f.push(`外觀${spaced(sp.exteriorColor).trimEnd()}`);
   const mi = clean(sp.mileage);
   if (mi && mi !== '洽詢') f.push(mi === '全新' ? '全新車' : `里程 ${mi}`);
-  if (clean(sp.origin)) f.push(`${sp.origin}車源`);
+  if (clean(sp.origin)) f.push(originText(sp.origin));
   if (clean(sp.transmission) && sp.transmission !== '自排') f.push(`${sp.transmission}變速箱`);
   return f;
 }
@@ -493,7 +494,7 @@ ${rows.map(([k, v]) => `        <tr><th scope="row">${k}</th><td>${v}</td></tr>`
 // sitemap.xml / inventory.json / llms.txt
 // ============================================================
 const STATIC_PAGES = [
-  ['', '1.0'], ['inventory.html', '0.9'], ['import-guide.html', '0.9'], ['services.html', '0.8'],
+  ['', '1.0'], ['inventory.html', '0.9'], ['import-guide.html', '0.9'], ['used-cars.html', '0.9'], ['services.html', '0.8'],
   ['sold.html', '0.7'], ['about.html', '0.7'], ['maintenance.html', '0.5'],
   ['guides.html', '0.8'],
   ...GUIDES.filter(g => fs.existsSync(g.file)).map(g => [g.file, '0.8']),
@@ -564,7 +565,8 @@ function buildLlmsTxt() {
 - [在店車款](${SITE}inventory.html)：目前在新竹展間的現車
 - [即將到港](${SITE}inventory.html#coming)：在店車款頁下方，已訂購、即將到台的車款，接受預訂
 - [成交紀錄](${SITE}sold.html)：歷年成交紀錄
-- [買車・外匯代購](${SITE}import-guide.html)：看現車、從國外找指定的車（日本、韓國車源）、買國內二手車
+- [買外匯車・代購](${SITE}import-guide.html)：看現車、從國外找指定的車（日本、韓國車源）
+- [買中古車・二手車](${SITE}used-cars.html)：國內二手車買賣，進口車、國產車都有；在店車都有 Goo 鑑定報告
 - [車款購買指南總覽](${SITE}guides.html)：各車系的世代差異、規格、看車重點，附在店車與成交紀錄
 - [高價收車](${SITE}services.html)：高價收購各式車輛，BMW、賓士、保時捷、MINI 都可以估價
 - [保養資訊](${SITE}maintenance.html)：進口車保養建議
@@ -603,20 +605,24 @@ inject('sold.html',       'data-car-grid="sold"',     grid('sold'));
 inject('inventory.html',  'data-ssg="inventory-coming"', grid('coming'));
 inject('inventory.html',  'data-filter-count',        `共 ${byStatus('in-stock').length} 輛`);
 inject('inventory.html',  'data-ssg="inventory-by-brand"', byBrandHTML());
-// 買車頁：台數與挑出來的現車（每個主要品牌先挑有年份和里程的）
+// 國內車的車源寫法：在店的放中古車頁；其他車源（韓國、日本、'—'）放外匯車頁
+const LOCAL_ORIGINS = ['總代理', '國產', '國內'];
+const isLocal = c => LOCAL_ORIGINS.includes((c.specs || {}).origin);
+// 買外匯車頁：全店台數，並說明國內中古車放在另一頁
 const buyLive = byStatus('in-stock');
-const buyFull = c => /^\d{4}$/.test((c.specs || {}).year || '') && /公里$/.test((c.specs || {}).mileage || '');
-const buyModel = c => fullName(c).trim().replace(/^\d{4}\s+/, '').split(/\s+/)[1];
-const buyPick = [['benz', 5], ['bmw', 2], ['porsche', 2], ['mini', 3]].flatMap(([b, n]) => buyLive.filter(c => c.brand === b && buyFull(c)).filter((c, i, l) => l.findIndex(x => buyModel(x) === buyModel(c)) === i).slice(0, n));
+const buyLocal = buyLive.filter(isLocal);
 const buyCount = [['benz', '賓士'], ['bmw', 'BMW'], ['porsche', '保時捷'], ['mini', 'MINI']].map(([b, zh]) => [zh, buyLive.filter(c => c.brand === b).length]).filter(x => x[1]).map(x => x.join(' ') + ' 台').join('、');
-inject('import-guide.html', 'data-ssg="buy-stock-note"', `<strong>現車：</strong><a href="inventory.html">現在在店 ${buyLive.length} 台</a>，其中${buyCount}。`);
-inject('import-guide.html', 'data-ssg="buy-stock"', buyPick.map(c => `\n      <li><a href="${carUrl(c)}">${esc(fullName(c).trim().replace(/\s*原廠 CPO 認證/, ''))}</a>：${esc([clean((c.specs || {}).exteriorColor), c.specs.mileage, clean((c.specs || {}).origin)].filter(Boolean).join('，'))}</li>`).join('') + '\n    ');
+inject('import-guide.html', 'data-ssg="buy-stock-note"', `<strong>現車：</strong><a href="inventory.html">全店現在在店 ${buyLive.length} 台</a>，其中${buyCount}。${buyLocal.length ? `國內中古車 ${buyLocal.length} 台放在<a href="used-cars.html#stock">買中古車</a>那一頁。` : ''}`);
+// 內頁最上面的跑馬燈：中古車頁放國內車，外匯車頁放其他在店車，賣車頁放成交紀錄
+inject('used-cars.html',    'data-ssg="ticker-used"',   tickerHTML(buyLocal, '<p class="ticker-empty">現在店裡沒有國內中古車的現車。可以<a href="#find">請我們幫你找</a>，或先看<a href="inventory.html">全部在店車款</a>。</p>'));
+inject('used-cars.html',    'data-ssg="used-note"',     buyLocal.length ? '這幾台是國內的中古車，賣掉就會換。' : '');
+inject('import-guide.html', 'data-ssg="ticker-import"', tickerHTML(buyLive.filter(c => !isLocal(c))));
+inject('services.html',     'data-ssg="ticker-sold"',   tickerHTML(byStatus('sold')));
 inject('about.html',      'data-fact-card',           factCard());
 bakeGuides();
 inject('guides.html',     'data-ssg="guide-list"',    guideList());
 injectLd('inventory.html', 'inventory', itemListLd('FUN CAR 貿鑫國際車業 在店與即將到港車款', 'inventory.html', [...byStatus('in-stock'), ...byStatus('coming')]));
 injectLd('sold.html',      'sold',      itemListLd('FUN CAR 貿鑫國際車業 成交紀錄', 'sold.html', byStatus('sold')));
-inject('services.html',   'data-ssg="sell-sold"',     byStatus('sold').slice(0, 8).map(carCard).join('') + '\n    ');
 inject('en/index.html',   'data-ssg="en-in-stock"',   enGrid('in-stock'));
 inject('en/index.html',   'data-ssg="en-coming"',     enGrid('coming'));
 buildCarPages();

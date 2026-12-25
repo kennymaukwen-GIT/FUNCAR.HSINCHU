@@ -32,6 +32,8 @@
 - 不要把 Google 或其他平台的評分寫進結構化資料的 aggregateRating 或 review，評分只用一般文字呈現。
 - 新車要拿到 Goo 鑑定報告，才可以把 `status` 設成 `'in-stock'`，因為在店車的頁面會自動寫「這台車有 Goo 鑑定報告，客人可以看」。
 - 車源寫「日本、韓國與國內二手車」，不寫美規、加規、歐規車源。買車頁不寫法規。
+- `specs.origin` 會顯示在車頁，也決定車出現在哪一頁：`'總代理'`、`'國產'`、`'國內'` 的在店車在 `used-cars.html`，其他（`'韓國'`、`'日本'`、`'—'`）在 `import-guide.html`。車源要負責人確認過才填。
+- `import-guide.html`、`services.html`、`used-cars.html` 的「重點整理」在 HTML 裡要排在跑馬燈前面，畫面順序由 `.cars-first` 控制，不要對調。
 - 已售車輛不要刪除，把 `status` 改成 `'sold'`、`price` 改成 `'已售出'`，車輛頁會自動變成成交紀錄。
 
 ## 轉址

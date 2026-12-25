@@ -20,7 +20,8 @@
 - [在店車款](https://www.funcar-hsinchu.com.tw/inventory.html)：目前在新竹展間的現車
 - [即將到港](https://www.funcar-hsinchu.com.tw/inventory.html#coming)：在店車款頁下方，已訂購、即將到台的車款，接受預訂
 - [成交紀錄](https://www.funcar-hsinchu.com.tw/sold.html)：歷年成交紀錄
-- [買車・外匯代購](https://www.funcar-hsinchu.com.tw/import-guide.html)：看現車、從國外找指定的車（日本、韓國車源）、買國內二手車
+- [買外匯車・代購](https://www.funcar-hsinchu.com.tw/import-guide.html)：看現車、從國外找指定的車（日本、韓國車源）
+- [買中古車・二手車](https://www.funcar-hsinchu.com.tw/used-cars.html)：國內二手車買賣，進口車、國產車都有；在店車都有 Goo 鑑定報告
 - [車款購買指南總覽](https://www.funcar-hsinchu.com.tw/guides.html)：各車系的世代差異、規格、看車重點，附在店車與成交紀錄
 - [高價收車](https://www.funcar-hsinchu.com.tw/services.html)：高價收購各式車輛，BMW、賓士、保時捷、MINI 都可以估價
 - [保養資訊](https://www.funcar-hsinchu.com.tw/maintenance.html)：進口車保養建議
@@ -51,34 +52,34 @@
 
 ## 在店現車（28 台）
 
-- [2015 BENZ GLA250 AMG](https://www.funcar-hsinchu.com.tw/cars/benz-gla250-amg-2015.html)：2015 年式、外觀白
-- [2025 BENZ GLC300 AMG COUPE](https://www.funcar-hsinchu.com.tw/cars/benz-glc300-coupe-white-2025.html)：2025 年式、外觀白、里程 13,000 公里
-- [2026 BENZ GLC43 AMG](https://www.funcar-hsinchu.com.tw/cars/benz-glc43-amg-white-2026.html)：2026 年式、外觀極白
+- [2015 BENZ GLA250 AMG](https://www.funcar-hsinchu.com.tw/cars/benz-gla250-amg-2015.html)：2015 年式、外觀白、韓國車源
+- [2025 BENZ GLC300 AMG COUPE](https://www.funcar-hsinchu.com.tw/cars/benz-glc300-coupe-white-2025.html)：2025 年式、外觀白、里程 13,000 公里、韓國車源
+- [2026 BENZ GLC43 AMG](https://www.funcar-hsinchu.com.tw/cars/benz-glc43-amg-white-2026.html)：2026 年式、外觀極白、韓國車源
 - [2019 BMW X1 sDrive20i](https://www.funcar-hsinchu.com.tw/cars/bmw-x1-sdrive20i-2019.html)：2019 年式、外觀雪山白、里程 68,000 公里、總代理車源
-- [2024 RANGE ROVER EVOQUE P200 DYNAMIC SE AWD 小改款](https://www.funcar-hsinchu.com.tw/cars/landrover-evoque-p200-2024.html)：2024 年式、外觀 Arroios 灰、里程 29,000 公里
-- [2023 BENZ GLA250 AMG 4MATIC 原廠 CPO 認證](https://www.funcar-hsinchu.com.tw/cars/benz-gla250-amg-2023.html)：2023 年式、外觀白、里程 16,000 公里
-- [2023 BENZ E350 AMG](https://www.funcar-hsinchu.com.tw/cars/benz-e350-amg-2023.html)：2023 年式、外觀鑽石白、里程 23,000 公里
-- [2026 BENZ GLC43 AMG](https://www.funcar-hsinchu.com.tw/cars/benz-glc43-amg-black-2026.html)：2026 年式、外觀耀石黑
+- [2024 RANGE ROVER EVOQUE P200 DYNAMIC SE AWD 小改款](https://www.funcar-hsinchu.com.tw/cars/landrover-evoque-p200-2024.html)：2024 年式、外觀 Arroios 灰、里程 29,000 公里、韓國車源
+- [2023 BENZ GLA250 AMG 4MATIC 原廠 CPO 認證](https://www.funcar-hsinchu.com.tw/cars/benz-gla250-amg-2023.html)：2023 年式、外觀白、里程 16,000 公里、韓國車源
+- [2023 BENZ E350 AMG](https://www.funcar-hsinchu.com.tw/cars/benz-e350-amg-2023.html)：2023 年式、外觀鑽石白、里程 23,000 公里、韓國車源
+- [2026 BENZ GLC43 AMG](https://www.funcar-hsinchu.com.tw/cars/benz-glc43-amg-black-2026.html)：2026 年式、外觀耀石黑、韓國車源
 - [2024 PORSCHE MACAN 2.0](https://www.funcar-hsinchu.com.tw/cars/porsche-macan-black-2024.html)：2024 年式、外觀金屬墨玉黑、里程 15,000 公里
-- [2024 TESLA MODEL Y RWD EAP](https://www.funcar-hsinchu.com.tw/cars/tesla-model-y-rwd-2024.html)：2024 年式、外觀珍珠白、里程 21,000 公里、單速變速箱
-- [2026 BENZ GLC43 AMG COUPE](https://www.funcar-hsinchu.com.tw/cars/benz-glc43-amg-coupe-white-2026.html)：2026 年式、外觀極白、全新車
-- [2024 PORSCHE MACAN](https://www.funcar-hsinchu.com.tw/cars/porsche-macan-2024.html)：2024 年式、外觀蠟灰色、里程 24,000 公里
-- [2021 BENZ C180 COUPE AMG](https://www.funcar-hsinchu.com.tw/cars/benz-c180-coupe-amg-2021.html)：2021 年式、外觀極白
-- [2023 MINI COOPER JCW](https://www.funcar-hsinchu.com.tw/cars/mini-cooper-jcw-2023.html)：2023 年式、外觀午夜黑、里程 25,000 公里
+- [2024 TESLA MODEL Y RWD EAP](https://www.funcar-hsinchu.com.tw/cars/tesla-model-y-rwd-2024.html)：2024 年式、外觀珍珠白、里程 21,000 公里、韓國車源、單速變速箱
+- [2026 BENZ GLC43 AMG COUPE](https://www.funcar-hsinchu.com.tw/cars/benz-glc43-amg-coupe-white-2026.html)：2026 年式、外觀極白、全新車、韓國車源
+- [2024 PORSCHE MACAN](https://www.funcar-hsinchu.com.tw/cars/porsche-macan-2024.html)：2024 年式、外觀蠟灰色、里程 24,000 公里、韓國車源
+- [2021 BENZ C180 COUPE AMG](https://www.funcar-hsinchu.com.tw/cars/benz-c180-coupe-amg-2021.html)：2021 年式、外觀極白、韓國車源
+- [2023 MINI COOPER JCW](https://www.funcar-hsinchu.com.tw/cars/mini-cooper-jcw-2023.html)：2023 年式、外觀午夜黑、里程 25,000 公里、韓國車源
 - [2020 PORSCHE 718 CAYMAN S](https://www.funcar-hsinchu.com.tw/cars/porsche-718-cayman-s-2020.html)：2020 年式、外觀御林軍紅、里程 13,000 公里、總代理車源
 - [2024 BENZ GLC300 COUPE AMG](https://www.funcar-hsinchu.com.tw/cars/benz-glc300-coupe-white-2024.html)：2024 年式、外觀瓷釉白、里程 23,000 公里、總代理車源
-- [2023 MINI CLUBMAN JCW ALL4](https://www.funcar-hsinchu.com.tw/cars/mini-clubman-jcw-red-2023.html)：2023 年式、外觀辣椒紅、里程 8,000 公里
-- [2024 MINI CLUBMAN JCW UNTOLD EDITION](https://www.funcar-hsinchu.com.tw/cars/mini-clubman-jcw-untold-black-2024.html)：2024 年式、外觀黑、里程 11,000 公里
-- [2024 BENZ GLB35 AMG 4MATIC](https://www.funcar-hsinchu.com.tw/cars/benz-glb35-amg-2024.html)：2024 年式、外觀黑、里程 14,000 公里
-- [2022 BENZ GT43 AMG 4 DOOR COUPE](https://www.funcar-hsinchu.com.tw/cars/benz-gt43-amg-2022.html)：2022 年式、外觀極白、里程 20,000 公里
-- [BENZ GLC43 AMG](https://www.funcar-hsinchu.com.tw/cars/benz-glc43-amg-black.html)：外觀黑
-- [MINI COUNTRYMAN JCW](https://www.funcar-hsinchu.com.tw/cars/mini-countryman-jcw-white.html)：外觀白
-- [MINI CLUBMAN JCW](https://www.funcar-hsinchu.com.tw/cars/mini-clubman-jcw-black-red.html)：外觀黑紅
-- [2023 MINI CLUBMAN JCW ALL4](https://www.funcar-hsinchu.com.tw/cars/mini-clubman-jcw-green.html)：2023 年式、外觀反叛綠、里程 26,000 公里
-- [2024 MINI CLUBMAN S UNTOLD EDITION](https://www.funcar-hsinchu.com.tw/cars/mini-clubman-jcw-sage.html)：2024 年式、外觀灰藍、里程 7,000 公里
-- [2024 MINI CLUBMAN JCW ALL4](https://www.funcar-hsinchu.com.tw/cars/mini-clubman-jcw-white.html)：2024 年式、外觀北極白、里程 4,500 公里
-- [2017 PORSCHE 718 BOXSTER S](https://www.funcar-hsinchu.com.tw/cars/porsche-718-boxster-s-2017.html)：2017 年式、外觀極白、里程 37,000 公里
-- [2024 MINI CABRIO JCW](https://www.funcar-hsinchu.com.tw/cars/mini-cabrio-jcw-2024.html)：2024 年式、外觀北極白、里程 15,000 公里
+- [2023 MINI CLUBMAN JCW ALL4](https://www.funcar-hsinchu.com.tw/cars/mini-clubman-jcw-red-2023.html)：2023 年式、外觀辣椒紅、里程 8,000 公里、韓國車源
+- [2024 MINI CLUBMAN JCW UNTOLD EDITION](https://www.funcar-hsinchu.com.tw/cars/mini-clubman-jcw-untold-black-2024.html)：2024 年式、外觀黑、里程 11,000 公里、韓國車源
+- [2024 BENZ GLB35 AMG 4MATIC](https://www.funcar-hsinchu.com.tw/cars/benz-glb35-amg-2024.html)：2024 年式、外觀黑、里程 14,000 公里、韓國車源
+- [2022 BENZ GT43 AMG 4 DOOR COUPE](https://www.funcar-hsinchu.com.tw/cars/benz-gt43-amg-2022.html)：2022 年式、外觀極白、里程 20,000 公里、韓國車源
+- [BENZ GLC43 AMG](https://www.funcar-hsinchu.com.tw/cars/benz-glc43-amg-black.html)：外觀黑、韓國車源
+- [MINI COUNTRYMAN JCW](https://www.funcar-hsinchu.com.tw/cars/mini-countryman-jcw-white.html)：外觀白、韓國車源
+- [MINI CLUBMAN JCW](https://www.funcar-hsinchu.com.tw/cars/mini-clubman-jcw-black-red.html)：外觀黑紅、韓國車源
+- [2023 MINI CLUBMAN JCW ALL4](https://www.funcar-hsinchu.com.tw/cars/mini-clubman-jcw-green.html)：2023 年式、外觀反叛綠、里程 26,000 公里、韓國車源
+- [2024 MINI CLUBMAN S UNTOLD EDITION](https://www.funcar-hsinchu.com.tw/cars/mini-clubman-jcw-sage.html)：2024 年式、外觀灰藍、里程 7,000 公里、韓國車源
+- [2024 MINI CLUBMAN JCW ALL4](https://www.funcar-hsinchu.com.tw/cars/mini-clubman-jcw-white.html)：2024 年式、外觀北極白、里程 4,500 公里、韓國車源
+- [2017 PORSCHE 718 BOXSTER S](https://www.funcar-hsinchu.com.tw/cars/porsche-718-boxster-s-2017.html)：2017 年式、外觀極白、里程 37,000 公里、韓國車源
+- [2024 MINI CABRIO JCW](https://www.funcar-hsinchu.com.tw/cars/mini-cabrio-jcw-2024.html)：2024 年式、外觀北極白、里程 15,000 公里、韓國車源
 
 ## 即將到港（2 台）
 
