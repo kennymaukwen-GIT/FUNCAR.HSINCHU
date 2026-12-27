@@ -8,6 +8,8 @@
 1. 車輛資料只改 `js/cars.js`；車頁的馬力、扭力、排氣量、重點配備與完整配備清單改 `data/equipment.json`（以車輛 id 對應，沒有資料的車會顯示一般規格表）。里程以 `js/cars.js` 為準。照片放 `images/cars/<品牌>/<車輛id>/`，依顯示順序命名 `01.jpg`、`02.jpg`…，`01.jpg` 是封面。
 2. 改完執行 `node build-seo.js`。它會更新列表頁車卡、`cars/<id>.html` 車輛靜態頁、關於頁的公司資料表、`sitemap.xml`、`llms.txt`、`inventory.json`。
    - 不要手動修改 `cars/` 底下的 HTML、`sitemap.xml`、`llms.txt`、`inventory.json`，下次建置會被覆蓋。
+   - `data/lastmod.json` 記每個網址的最後修改日期，由程式自動更新（內容有變才換日期），要一起提交，不要刪。
+   - 車款指南「新竹哪裡可以看／找…現車？」的答案由程式依車輛資料產生，不要手改。
 3. 改到 `css/style.css`、`js/main.js`、`js/cars.js` 時，把所有 HTML 裡對應的 `?v=` 版本號加 1。
 4. 推送前用 `python3 server.py` 在本機啟動，並用瀏覽器實測：0 破圖、0 JavaScript 錯誤。
 5. 推送到 `main` 後，確認該 commit 在 GitHub 上的 Vercel 狀態為 success。

@@ -1,0 +1,294 @@
+{
+ "/": {
+  "hash": "8630306a54fb",
+  "date": "2026-12-27"
+ },
+ "about.html": {
+  "hash": "c83f00ebe706",
+  "date": "2026-12-27"
+ },
+ "cars/benz-c180-coupe-amg-2021.html": {
+  "hash": "830e62c91895",
+  "date": "2026-12-25"
+ },
+ "cars/benz-cla45s-amg-2023.html": {
+  "hash": "5d5350358ad8",
+  "date": "2026-12-25"
+ },
+ "cars/benz-e200-luxury-2025.html": {
+  "hash": "55ca5d80b7e0",
+  "date": "2026-12-25"
+ },
+ "cars/benz-e200.html": {
+  "hash": "8f6ddb6a7423",
+  "date": "2026-12-25"
+ },
+ "cars/benz-e350-amg-2023.html": {
+  "hash": "5e3116869d85",
+  "date": "2026-12-27"
+ },
+ "cars/benz-e53.html": {
+  "hash": "80d0296fe720",
+  "date": "2026-12-25"
+ },
+ "cars/benz-gla250-amg-2015.html": {
+  "hash": "e484cf80771a",
+  "date": "2026-12-27"
+ },
+ "cars/benz-gla250-amg-2023.html": {
+  "hash": "89c9009d0777",
+  "date": "2026-12-27"
+ },
+ "cars/benz-glb250.html": {
+  "hash": "2ca65ef3470f",
+  "date": "2026-12-25"
+ },
+ "cars/benz-glb35-amg-2024.html": {
+  "hash": "3226f54d27c1",
+  "date": "2026-12-25"
+ },
+ "cars/benz-glb35-amg.html": {
+  "hash": "41f83d5b7ccb",
+  "date": "2026-12-25"
+ },
+ "cars/benz-glc300-black.html": {
+  "hash": "d7f1360b18d6",
+  "date": "2026-12-25"
+ },
+ "cars/benz-glc300-coupe-white-2024.html": {
+  "hash": "6b7be5850aa2",
+  "date": "2026-12-25"
+ },
+ "cars/benz-glc300-coupe-white-2025.html": {
+  "hash": "441fb6349be3",
+  "date": "2026-12-25"
+ },
+ "cars/benz-glc300-coupe.html": {
+  "hash": "948f8bd4b3bc",
+  "date": "2026-12-25"
+ },
+ "cars/benz-glc43-amg-black-2026.html": {
+  "hash": "ead1733b3cb5",
+  "date": "2026-12-27"
+ },
+ "cars/benz-glc43-amg-black.html": {
+  "hash": "52767040d84c",
+  "date": "2026-12-27"
+ },
+ "cars/benz-glc43-amg-coupe-white-2026.html": {
+  "hash": "370e7f77eee2",
+  "date": "2026-12-27"
+ },
+ "cars/benz-glc43-amg-white-2025.html": {
+  "hash": "563f6eceb403",
+  "date": "2026-12-25"
+ },
+ "cars/benz-glc43-amg-white-2026.html": {
+  "hash": "f2d3e6d77241",
+  "date": "2026-12-27"
+ },
+ "cars/benz-glc43-black-2025.html": {
+  "hash": "8aa00e41322a",
+  "date": "2026-12-25"
+ },
+ "cars/benz-glc43-coupe.html": {
+  "hash": "c43ef5db0335",
+  "date": "2026-12-25"
+ },
+ "cars/benz-gle450-black.html": {
+  "hash": "ac36051ca8ca",
+  "date": "2026-12-25"
+ },
+ "cars/benz-gle450-coupe.html": {
+  "hash": "0f7fddf904ce",
+  "date": "2026-12-25"
+ },
+ "cars/benz-gle450-white.html": {
+  "hash": "29cf032adfcb",
+  "date": "2026-12-25"
+ },
+ "cars/benz-gle53-amg.html": {
+  "hash": "fd91872eb546",
+  "date": "2026-12-25"
+ },
+ "cars/benz-gt43-amg-2022.html": {
+  "hash": "18e8011cd793",
+  "date": "2026-12-25"
+ },
+ "cars/benz-gt53-amg.html": {
+  "hash": "67a07d5cbab8",
+  "date": "2026-12-25"
+ },
+ "cars/bmw-x1-sdrive20i-2019.html": {
+  "hash": "d404e3227dbe",
+  "date": "2026-12-25"
+ },
+ "cars/landrover-evoque-p200-2024.html": {
+  "hash": "196f07857d16",
+  "date": "2026-12-25"
+ },
+ "cars/mini-cabrio-jcw-2024.html": {
+  "hash": "aa66dd268159",
+  "date": "2026-12-25"
+ },
+ "cars/mini-cabrio-seaside-2023.html": {
+  "hash": "a9d89c257886",
+  "date": "2026-12-25"
+ },
+ "cars/mini-clubman-jcw-all4-2024.html": {
+  "hash": "34615696c2a8",
+  "date": "2026-12-25"
+ },
+ "cars/mini-clubman-jcw-black-red.html": {
+  "hash": "3060a73f8440",
+  "date": "2026-12-27"
+ },
+ "cars/mini-clubman-jcw-black.html": {
+  "hash": "36139a3756ac",
+  "date": "2026-12-25"
+ },
+ "cars/mini-clubman-jcw-green.html": {
+  "hash": "00a39640226a",
+  "date": "2026-12-25"
+ },
+ "cars/mini-clubman-jcw-red-2023.html": {
+  "hash": "71f66b5a391e",
+  "date": "2026-12-25"
+ },
+ "cars/mini-clubman-jcw-sage.html": {
+  "hash": "4dca24d92800",
+  "date": "2026-12-25"
+ },
+ "cars/mini-clubman-jcw-untold-black-2024.html": {
+  "hash": "34cfc4e52456",
+  "date": "2026-12-25"
+ },
+ "cars/mini-clubman-jcw-white.html": {
+  "hash": "e599043624f8",
+  "date": "2026-12-25"
+ },
+ "cars/mini-clubman-untold-2024.html": {
+  "hash": "1eb506cdd23b",
+  "date": "2026-12-25"
+ },
+ "cars/mini-cooper-jcw-2023.html": {
+  "hash": "e0ad48b08709",
+  "date": "2026-12-25"
+ },
+ "cars/mini-countryman-jcw-white.html": {
+  "hash": "317689f8dc6b",
+  "date": "2026-12-25"
+ },
+ "cars/porsche-718-boxster-s-2017.html": {
+  "hash": "027015922064",
+  "date": "2026-12-25"
+ },
+ "cars/porsche-718-cayman-s-2020.html": {
+  "hash": "2a3186b9f232",
+  "date": "2026-12-25"
+ },
+ "cars/porsche-macan-2024.html": {
+  "hash": "2d1168db6506",
+  "date": "2026-12-25"
+ },
+ "cars/porsche-macan-black-2024.html": {
+  "hash": "899a1d4153bd",
+  "date": "2026-12-25"
+ },
+ "cars/porsche-macan-s.html": {
+  "hash": "15e867fc177b",
+  "date": "2026-12-25"
+ },
+ "cars/porsche-macan.html": {
+  "hash": "82f6299185c1",
+  "date": "2026-12-25"
+ },
+ "cars/tesla-model-y-rwd-2024.html": {
+  "hash": "4d57abcf8f92",
+  "date": "2026-12-27"
+ },
+ "en/": {
+  "hash": "25334c058ad7",
+  "date": "2026-12-27"
+ },
+ "en/buying-a-car-in-taiwan.html": {
+  "hash": "24d8efa2011a",
+  "date": "2026-12-25"
+ },
+ "guides.html": {
+  "hash": "b13c70e668ba",
+  "date": "2026-12-27"
+ },
+ "import-guide.html": {
+  "hash": "759238a1dfce",
+  "date": "2026-12-27"
+ },
+ "inventory.html": {
+  "hash": "84e9dc840b6a",
+  "date": "2026-12-27"
+ },
+ "inventory.json": {
+  "hash": "c20f12ac7219",
+  "date": "2026-12-27"
+ },
+ "maintenance.html": {
+  "hash": "15d7c7d231a7",
+  "date": "2026-12-25"
+ },
+ "mercedes-amg-cla45-guide.html": {
+  "hash": "0fa7398575ad",
+  "date": "2026-12-27"
+ },
+ "mercedes-amg-gt-4door-guide.html": {
+  "hash": "352b7ef852ff",
+  "date": "2026-12-27"
+ },
+ "mercedes-c-coupe-guide.html": {
+  "hash": "13fa5e1d4860",
+  "date": "2026-12-27"
+ },
+ "mercedes-e-class-guide.html": {
+  "hash": "b9ba35f59e92",
+  "date": "2026-12-27"
+ },
+ "mercedes-glb-guide.html": {
+  "hash": "9f9655cfc516",
+  "date": "2026-12-27"
+ },
+ "mercedes-glc-guide.html": {
+  "hash": "ee84be619ab9",
+  "date": "2026-12-27"
+ },
+ "mercedes-gle-guide.html": {
+  "hash": "b174ac675ed7",
+  "date": "2026-12-27"
+ },
+ "mini-clubman-jcw-guide.html": {
+  "hash": "b7c943dde571",
+  "date": "2026-12-27"
+ },
+ "mini-jcw-guide.html": {
+  "hash": "aa0f68e4dd35",
+  "date": "2026-12-27"
+ },
+ "porsche-718-guide.html": {
+  "hash": "c7a8adc5054c",
+  "date": "2026-12-27"
+ },
+ "porsche-macan-guide.html": {
+  "hash": "c24700b24783",
+  "date": "2026-12-27"
+ },
+ "services.html": {
+  "hash": "e2819fca12cd",
+  "date": "2026-12-27"
+ },
+ "sold.html": {
+  "hash": "0d872311a6b0",
+  "date": "2026-12-27"
+ },
+ "used-cars.html": {
+  "hash": "5cef81132762",
+  "date": "2026-12-25"
+ }
+}

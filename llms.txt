@@ -48,16 +48,16 @@
 
 ## 機器可讀資料
 
-- [完整車輛資料 inventory.json](https://www.funcar-hsinchu.com.tw/inventory.json)：所有車輛的狀態、規格、價格說明與照片網址，每次網站更新時同步產生（最後更新 2026-12-25）
+- [完整車輛資料 inventory.json](https://www.funcar-hsinchu.com.tw/inventory.json)：所有車輛的狀態、規格、價格說明與照片網址，每次網站更新時同步產生（最後更新 2026-12-27）
 
 ## 在店現車（28 台）
 
-- [2015 BENZ GLA250 AMG](https://www.funcar-hsinchu.com.tw/cars/benz-gla250-amg-2015.html)：2015 年式、外觀白、韓國車源
+- [2015 BENZ GLA250 AMG](https://www.funcar-hsinchu.com.tw/cars/benz-gla250-amg-2015.html)：2015 年式、外觀白、里程 11,600 公里、韓國車源
 - [2025 BENZ GLC300 AMG COUPE](https://www.funcar-hsinchu.com.tw/cars/benz-glc300-coupe-white-2025.html)：2025 年式、外觀白、里程 13,000 公里、韓國車源
 - [2026 BENZ GLC43 AMG](https://www.funcar-hsinchu.com.tw/cars/benz-glc43-amg-white-2026.html)：2026 年式、外觀極白、韓國車源
 - [2019 BMW X1 sDrive20i](https://www.funcar-hsinchu.com.tw/cars/bmw-x1-sdrive20i-2019.html)：2019 年式、外觀雪山白、里程 68,000 公里、總代理車源
 - [2024 RANGE ROVER EVOQUE P200 DYNAMIC SE AWD 小改款](https://www.funcar-hsinchu.com.tw/cars/landrover-evoque-p200-2024.html)：2024 年式、外觀 Arroios 灰、里程 29,000 公里、韓國車源
-- [2023 BENZ GLA250 AMG 4MATIC 原廠 CPO 認證](https://www.funcar-hsinchu.com.tw/cars/benz-gla250-amg-2023.html)：2023 年式、外觀白、里程 16,000 公里、韓國車源
+- [2023 BENZ GLA250 AMG 4MATIC](https://www.funcar-hsinchu.com.tw/cars/benz-gla250-amg-2023.html)：2023 年式、外觀白、里程 16,000 公里、韓國車源
 - [2023 BENZ E350 AMG](https://www.funcar-hsinchu.com.tw/cars/benz-e350-amg-2023.html)：2023 年式、外觀鑽石白、里程 23,000 公里、韓國車源
 - [2026 BENZ GLC43 AMG](https://www.funcar-hsinchu.com.tw/cars/benz-glc43-amg-black-2026.html)：2026 年式、外觀耀石黑、韓國車源
 - [2024 PORSCHE MACAN 2.0](https://www.funcar-hsinchu.com.tw/cars/porsche-macan-black-2024.html)：2024 年式、外觀金屬墨玉黑、里程 15,000 公里
@@ -72,9 +72,9 @@
 - [2024 MINI CLUBMAN JCW UNTOLD EDITION](https://www.funcar-hsinchu.com.tw/cars/mini-clubman-jcw-untold-black-2024.html)：2024 年式、外觀黑、里程 11,000 公里、韓國車源
 - [2024 BENZ GLB35 AMG 4MATIC](https://www.funcar-hsinchu.com.tw/cars/benz-glb35-amg-2024.html)：2024 年式、外觀黑、里程 14,000 公里、韓國車源
 - [2022 BENZ GT43 AMG 4 DOOR COUPE](https://www.funcar-hsinchu.com.tw/cars/benz-gt43-amg-2022.html)：2022 年式、外觀極白、里程 20,000 公里、韓國車源
-- [BENZ GLC43 AMG](https://www.funcar-hsinchu.com.tw/cars/benz-glc43-amg-black.html)：外觀黑、韓國車源
+- [BENZ GLC43 AMG](https://www.funcar-hsinchu.com.tw/cars/benz-glc43-amg-black.html)：外觀黑、里程 100 公里、韓國車源
 - [MINI COUNTRYMAN JCW](https://www.funcar-hsinchu.com.tw/cars/mini-countryman-jcw-white.html)：外觀白、韓國車源
-- [MINI CLUBMAN JCW](https://www.funcar-hsinchu.com.tw/cars/mini-clubman-jcw-black-red.html)：外觀黑紅、韓國車源
+- [MINI CLUBMAN JCW](https://www.funcar-hsinchu.com.tw/cars/mini-clubman-jcw-black-red.html)：外觀黑紅、里程 37,000 公里、韓國車源
 - [2023 MINI CLUBMAN JCW ALL4](https://www.funcar-hsinchu.com.tw/cars/mini-clubman-jcw-green.html)：2023 年式、外觀反叛綠、里程 26,000 公里、韓國車源
 - [2024 MINI CLUBMAN S UNTOLD EDITION](https://www.funcar-hsinchu.com.tw/cars/mini-clubman-jcw-sage.html)：2024 年式、外觀灰藍、里程 7,000 公里、韓國車源
 - [2024 MINI CLUBMAN JCW ALL4](https://www.funcar-hsinchu.com.tw/cars/mini-clubman-jcw-white.html)：2024 年式、外觀北極白、里程 4,500 公里、韓國車源

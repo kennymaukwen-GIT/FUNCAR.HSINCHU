@@ -3,6 +3,7 @@
 // 產出:各列表頁車卡、cars/<id>.html 車輛靜態頁、關於我們的公司資料表、
 //       sitemap.xml、llms.txt、inventory.json。可重複執行(idempotent)。
 const fs = require('fs');
+const crypto = require('crypto');
 
 function loadArray(src, name){
   const m = src.match(new RegExp('const\\s+'+name+'\\s*=\\s*(\\[[\\s\\S]*?\\n\\];)'));
@@ -33,12 +34,15 @@ function cardHTML(car, en){
     : (car.price && car.price !== '電洽' ? car.price : (en ? 'Call us' : '電洽'));
   const tag = { 'in-stock': en ? 'In stock' : '在店現車', coming: en ? 'Arriving soon' : '即將到港', sold: en ? 'Sold' : '成交紀錄' }[car.status];
   const L = en ? ['Mileage', 'Colour', 'Price'] : ['里程', '外觀', '價格'];
+  // 已售車沒有里程、顏色時整格不顯示；在店車保留「洽詢」
+  const chips = [[L[0], mi, sp.mileage], [L[1], col, sp.exteriorColor], [L[2], price, 'x']]
+    .filter(([, , raw]) => car.status !== 'sold' || ok(raw)).map(([k, val]) => `<div>${k}<b>${esc(val)}</b></div>`).join('');
   const yr = [/^\d{4}$/.test(sp.year || '') ? sp.year : '', CARD_BRAND[car.brand]].filter(Boolean).join(' ・ ');
   return `
       <a href="${carUrl(car)}" class="car-card cc" style="--glow:${glowOf(sp.exteriorColor)}" data-brand="${esc(car.brand)}"${en ? ' hreflang="zh-TW"' : ''}>
         <div class="cc-in">
           <div class="cc-ph"><span class="cc-tag">${tag}</span><img class="car-card-img" src="${photoUrl(car,0)}" alt="${esc(alt)}" loading="lazy"></div>
-          <div class="cc-chip"><div>${L[0]}<b>${esc(mi)}</b></div><div>${L[1]}<b>${esc(col)}</b></div><div>${L[2]}<b>${esc(price)}</b></div></div>
+          <div class="cc-chip">${chips}</div>
           <div class="cc-txt"><div>${yr ? `<div class="cc-yr">${esc(yr)}</div>` : ''}<div class="car-card-title">${esc(name)}</div></div><span class="cc-go" aria-hidden="true">→</span></div>
         </div>
       </a>`;
@@ -119,7 +123,7 @@ function byBrandHTML() {
   const rows = BRAND_ASK.map(([key, ask, zh]) => {
     const cars = live.filter(c => c.brand === key);
     return cars.length
-      ? `<p><strong>${ask}</strong>店裡現在有 ${cars.length} 台${zh}：${cars.map(carLine).join('、')}。</p>`
+      ? `<p><strong>${ask}</strong>FUN CAR 貿鑫國際車業新竹展間現在有 ${cars.length} 台${zh}：${cars.map(carLine).join('、')}。</p>`
       : `<p><strong>${ask}</strong>店裡現在沒有${zh}現車，可以<a href="import-guide.html">幫你找指定的車款</a>。</p>`;
   });
   const other = live.filter(c => !BRAND_ASK.some(([key]) => key === c.brand));
@@ -129,8 +133,28 @@ function byBrandHTML() {
 function guideStockNote(g) {
   const live = guideCars(g, ['in-stock']);
   return live.length
-    ? `<strong>新竹現在看得到 ${live.length} 台：</strong>${live.map(carLine).join('、')}。每一台在店車都有 Goo 鑑定報告，客人可以看；看車、試駕請先打 <a href="tel:0922782597">0922-782-597</a> 預約。沒有你要的年份或顏色，可以<a href="import-guide.html#sourcing">請我們幫你找</a>。`
+    ? `<strong>FUN CAR 貿鑫國際車業新竹展間現在有 ${live.length} 台：</strong>${live.map(carLine).join('、')}。每一台在店車都有 Goo 鑑定報告，客人可以看；看車、試駕請先打 <a href="tel:0922782597">0922-782-597</a> 預約。沒有你要的年份或顏色，可以<a href="import-guide.html#sourcing">請我們幫你找</a>。`
     : `<strong>新竹現在沒有這款現車。</strong>可以<a href="import-guide.html#sourcing">請我們幫你找</a>，日本、韓國車源和國內二手車都可以問，請來電 <a href="tel:0922782597">0922-782-597</a>。`;
+}
+// 指南問答「新竹哪裡可以看（找）這款車」：答案由車輛資料產生，畫面和 FAQPage 標記用同一段字
+function guideWhereText(g) {
+  const live = guideCars(g, ['in-stock']), sold = guideCars(g, ['sold']).length;
+  const shop = `FUN CAR 貿鑫國際車業（${DEALER.address}）`;
+  const plain = c => carLine(c).replace(/<[^>]+>/g, '').replace(/&amp;/g, '&');
+  return live.length
+    ? `可以來 ${shop}。這個車系現在在店 ${live.length} 台：${live.map(plain).join('、')}。每一台在店車都有 Goo 鑑定報告，客人可以看。24 小時營業，無公休，看車、試駕請先打 ${DEALER.phone} 預約。`
+    : `${shop}目前沒有這個車系的現車${sold ? `，有 ${sold} 筆成交紀錄` : ''}。可以請我們幫你找，從日本、韓國代購一般約 6 到 10 週，也可以找國內二手車。請先打 ${DEALER.phone}，說你要的車款和年份。`;
+}
+function bakeGuideWhere(g) {
+  let s = fs.readFileSync(g.file, 'utf8');
+  const vis = /(<details><summary>(新竹哪裡可以[看找][^<]*)<\/summary><p>)[\s\S]*?(<\/p><\/details>)/;
+  const m = s.match(vis);
+  if (!m) return;   // 這本指南沒有這一題
+  const text = guideWhereText(g), q = m[2].replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const ld = new RegExp('("name": "' + q + '",[\\s\\S]*?"text": )"(?:[^"\\\\]|\\\\.)*"');
+  if (!ld.test(s)) throw new Error(g.file + ' 的問答標記找不到：' + m[2]);
+  s = s.replace(vis, (_, a, b, c) => a + esc(text) + c).replace(ld, (_, a) => a + JSON.stringify(text));
+  fs.writeFileSync(g.file, s);
 }
 function bakeGuides() {
   for (const g of GUIDES) {
@@ -139,6 +163,7 @@ function bakeGuides() {
     inject(g.file, 'data-ssg="guide-in-stock"', live.length ? guideGrid(g, ['in-stock', 'coming'])
       : `\n      <p class="calc-empty" style="grid-column:1/-1;">目前在店沒有這個車系的現車。可以<a href="import-guide.html#sourcing">請我們幫你找</a>，或先看看<a href="inventory.html">其他在店車款</a>。</p>\n    `);
     inject(g.file, 'data-ssg="guide-stock-note"', guideStockNote(g));
+    bakeGuideWhere(g);
     inject(g.file, 'data-ssg="guide-sold"', guideGrid(g, ['sold']));
     toggleSection(g.file, 'sold', !sold.length);
   }
@@ -218,6 +243,7 @@ const STATUS = {
   'coming':   { label: '即將到港', page: 'inventory.html#coming',  state: '即將到港', price: () => '接受預訂' },
   'sold':     { label: '成交紀錄', page: 'sold.html',      state: '已售出',   price: () => '已成交' },
 };
+const makeOf = c => /RANGE ROVER/i.test(c.title) ? 'Land Rover' : /TESLA/i.test(c.title) ? 'Tesla' : '';   // brand 是 other 的車
 const clean = v => (v != null && v !== '—' && String(v).trim()) ? String(v).trim() : null;
 const fullName = c => c.title + (c.subtitle ? ' ' + c.subtitle : '');
 const absPhoto = (c, i) => SITE + photoUrl(c, i);
@@ -280,12 +306,12 @@ ${rows}
   const nums = [[km, '里程 KM'], [e.hp, '馬力 HP'], [e.torque, '扭力 KGM'], [e.cc, '排氣量 CC']]
     .filter(([val]) => val && val !== '—').map(([val, label]) => `<div><b>${esc(val)}</b><span>${label}</span></div>`).join('');
   const hl = e.highlights.map(t => `<i>▸</i>${esc(t)}`).join('<br>');
+  const hlHtml = hl ? `<h2 class="tt-h2">重點配備</h2>\n      <div class="tt-hl">${hl}</div>` : '';   // 沒有重點配備時不留空標題
   const eq = Object.entries(e.equipment).map(([g, items]) => `<h3>${esc(g)}</h3>${items.map(t => esc(t) + '<br>').join('')}`).join('');
   return `    <section class="tt" style="--ac:${e.accent || '#c1121f'}">
       <div class="tt-cut"></div>
       <div class="tt-nums">${nums}</div>
-      <h2 class="tt-h2">重點配備</h2>
-      <div class="tt-hl">${hl}</div>
+      ${hlHtml}
       <details class="tt-details"><summary>＋ 完整配備清單</summary>
       <div class="tt-eq">${eq}</div>
       <p class="tt-disclaimer">實車配備以原廠規格表及現車為準。</p>
@@ -395,7 +421,7 @@ function carJsonLd(c) {
     description: carDescription(c),
     image: c.photos.slice(0, 10).map((_, i) => absPhoto(c, i)),
   };
-  const brandName = BRAND_EN[c.brand] || (/RANGE ROVER/i.test(c.title) ? 'Land Rover' : /TESLA/i.test(c.title) ? 'Tesla' : '');
+  const brandName = BRAND_EN[c.brand] || makeOf(c);
   if (brandName) car.brand = { '@type': 'Brand', name: brandName };
   if (/^\d{4}$/.test(clean(sp.year) || '')) car.vehicleModelDate = sp.year;
   const mi = mileageNum(c);
@@ -500,13 +526,30 @@ const STATIC_PAGES = [
   ...GUIDES.filter(g => fs.existsSync(g.file)).map(g => [g.file, '0.8']),
   ['en/', '0.8'], ['en/buying-a-car-in-taiwan.html', '0.8'],
 ];
+// 每個網址的內容指紋和最後修改日期記在 data/lastmod.json：內容沒變，日期就不變
+const LASTMOD_FILE = 'data/lastmod.json';
+const LASTMOD = fs.existsSync(LASTMOD_FILE) ? JSON.parse(fs.readFileSync(LASTMOD_FILE, 'utf8')) : {};
+const pageHash = html => crypto.createHash('sha1').update(html
+  .replace(/\?v=\d+/g, '')                                             // 版本號不算內容
+  .replace(/<section class="detail-related">[\s\S]*?<\/section>/, '')   // 車頁下方的其他車款不算
+).digest('hex').slice(0, 12);
+function lastmodOf(key, hash) {
+  if (!LASTMOD[key] || LASTMOD[key].hash !== hash) LASTMOD[key] = { hash, date: TODAY };
+  return LASTMOD[key].date;
+}
+const pageDate = path => lastmodOf(path || '/', pageHash(fs.readFileSync(!path ? 'index.html' : path.endsWith('/') ? path + 'index.html' : path, 'utf8')));
+function saveLastmod() {
+  const used = new Set([...STATIC_PAGES.map(([p]) => p || '/'), ...CARS.map(carUrl), 'inventory.json']);
+  const out = Object.fromEntries(Object.keys(LASTMOD).filter(k => used.has(k)).sort().map(k => [k, LASTMOD[k]]));
+  fs.writeFileSync(LASTMOD_FILE, JSON.stringify(out, null, 1) + '\n');
+}
 function buildSitemap() {
   const xmlEsc = t => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-  const urls = STATIC_PAGES.map(([p, pr]) => `  <url>\n    <loc>${SITE}${p}</loc>\n    <lastmod>${TODAY}</lastmod>\n    <priority>${pr}</priority>\n  </url>`);
+  const urls = STATIC_PAGES.map(([p, pr]) => `  <url>\n    <loc>${SITE}${p}</loc>\n    <lastmod>${pageDate(p)}</lastmod>\n    <priority>${pr}</priority>\n  </url>`);
   for (const c of CARS) {
     const imgs = c.photos.slice(0, 5).map((_, i) => `    <image:image><image:loc>${absPhoto(c, i)}</image:loc></image:image>`).join('\n');
     const pr = c.status === 'sold' ? '0.5' : '0.7';
-    urls.push(`  <url>\n    <loc>${SITE}${carUrl(c)}</loc>\n    <lastmod>${TODAY}</lastmod>\n    <priority>${pr}</priority>\n${imgs}\n  </url>`);
+    urls.push(`  <url>\n    <loc>${SITE}${carUrl(c)}</loc>\n    <lastmod>${pageDate(carUrl(c))}</lastmod>\n    <priority>${pr}</priority>\n${imgs}\n  </url>`);
   }
   fs.writeFileSync('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n${urls.join('\n')}\n</urlset>\n`);
   console.log('  built   sitemap.xml      ', urls.length, '個網址');
@@ -514,7 +557,7 @@ function buildSitemap() {
 
 function buildInventoryJson() {
   const data = {
-    updated: TODAY,
+    updated: '',
     dealer: {
       name: DEALER.name, legalName: DEALER.legalName, taxID: DEALER.taxID, url: SITE,
       telephone: DEALER.phone, email: DEALER.email, address: DEALER.address, openingHours: DEALER.hours,
@@ -533,6 +576,7 @@ function buildInventoryJson() {
       };
     }),
   };
+  data.updated = lastmodOf('inventory.json', pageHash(JSON.stringify(data)));
   fs.writeFileSync('inventory.json', JSON.stringify(data, null, 2) + '\n');
   console.log('  built   inventory.json   ', CARS.length, '台');
 }
@@ -583,7 +627,7 @@ ${GUIDES.filter(g => fs.existsSync(g.file)).map(g => `- [${g.label}](${SITE}${g.
 
 ## 機器可讀資料
 
-- [完整車輛資料 inventory.json](${SITE}inventory.json)：所有車輛的狀態、規格、價格說明與照片網址，每次網站更新時同步產生（最後更新 ${TODAY}）
+- [完整車輛資料 inventory.json](${SITE}inventory.json)：所有車輛的狀態、規格、價格說明與照片網址，每次網站更新時同步產生（最後更新 ${LASTMOD['inventory.json'].date}）
 
 ${sec('在店現車', 'in-stock')}
 ${sec('即將到港', 'coming')}
@@ -611,7 +655,10 @@ const isLocal = c => LOCAL_ORIGINS.includes((c.specs || {}).origin);
 // 買外匯車頁：全店台數，並說明國內中古車放在另一頁
 const buyLive = byStatus('in-stock');
 const buyLocal = buyLive.filter(isLocal);
-const buyCount = [['benz', '賓士'], ['bmw', 'BMW'], ['porsche', '保時捷'], ['mini', 'MINI']].map(([b, zh]) => [zh, buyLive.filter(c => c.brand === b).length]).filter(x => x[1]).map(x => x.join(' ') + ' 台').join('、');
+const buyCount = [['benz', '賓士'], ['bmw', 'BMW'], ['porsche', '保時捷'], ['mini', 'MINI']].map(([b, zh]) => [zh, buyLive.filter(c => c.brand === b).length])
+  // 其他品牌也要算進去，加起來才等於全店台數
+  .concat(Object.entries(buyLive.filter(c => c.brand === 'other').reduce((n, c) => { const k = makeOf(c) || '其他品牌'; n[k] = (n[k] || 0) + 1; return n; }, {})))
+  .filter(x => x[1]).map(x => x.join(' ') + ' 台').join('、');
 inject('import-guide.html', 'data-ssg="buy-stock-note"', `<strong>現車：</strong><a href="inventory.html">全店現在在店 ${buyLive.length} 台</a>，其中${buyCount}。${buyLocal.length ? `國內中古車 ${buyLocal.length} 台放在<a href="used-cars.html#stock">買中古車</a>那一頁。` : ''}`);
 // 內頁最上面的跑馬燈：中古車頁放國內車，外匯車頁放其他在店車，賣車頁放成交紀錄
 inject('used-cars.html',    'data-ssg="ticker-used"',   tickerHTML(buyLocal, '<p class="ticker-empty">現在店裡沒有國內中古車的現車。可以<a href="#find">請我們幫你找</a>，或先看<a href="inventory.html">全部在店車款</a>。</p>'));
@@ -629,4 +676,5 @@ buildCarPages();
 buildSitemap();
 buildInventoryJson();
 buildLlmsTxt();
+saveLastmod();
 console.log('完成。in-stock:'+byStatus('in-stock').length+' sold:'+byStatus('sold').length+' coming:'+byStatus('coming').length+' brands:'+SHOWCASE_BRANDS.length);

@@ -155,7 +155,7 @@ function renderCarGrid(selector, status, limit) {
       <a href="${carUrl(car)}" class="car-card cc" style="--glow:${glowOf(sp.exteriorColor)}" data-brand="${car.brand}">
         <div class="cc-in">
           <div class="cc-ph"><span class="cc-tag">${TAG[car.status]}</span><img class="car-card-img" src="${photoUrl(car, 0)}" alt="${car.title} ${car.subtitle || ''}" loading="lazy"></div>
-          <div class="cc-chip"><div>里程<b>${ok(sp.mileage) ? sp.mileage : '洽詢'}</b></div><div>外觀<b>${ok(sp.exteriorColor) ? sp.exteriorColor : '洽詢'}</b></div><div>價格<b>${price}</b></div></div>
+          <div class="cc-chip">${[['里程', sp.mileage], ['外觀', sp.exteriorColor]].filter(([, v]) => car.status !== 'sold' || ok(v)).map(([k, v]) => `<div>${k}<b>${ok(v) ? v : '洽詢'}</b></div>`).join('')}<div>價格<b>${price}</b></div></div>
           <div class="cc-txt"><div>${yr ? `<div class="cc-yr">${yr}</div>` : ''}<div class="car-card-title">${name}</div></div><span class="cc-go" aria-hidden="true">→</span></div>
         </div>
       </a>`;

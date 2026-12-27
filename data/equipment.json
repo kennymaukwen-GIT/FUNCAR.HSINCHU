@@ -135,7 +135,7 @@
     }
   },
   "benz-glc43-amg-white-2026": {
-    "hp": "435",
+    "hp": "421",
     "torque": "51.0",
     "cc": "1,991",
     "highlights": [
@@ -303,9 +303,7 @@
     "hp": "224",
     "torque": "35.7",
     "cc": "1,991",
-    "highlights": [
-      "賓士原廠 CPO 認證車"
-    ],
+    "highlights": [],
     "equipment": {
       "駕駛輔助": [
         "自動停車輔助雷達（235）",
@@ -343,8 +341,8 @@
     }
   },
   "benz-e350-amg-2023": {
-    "hp": "258",
-    "torque": "37.7",
+    "hp": "—",
+    "torque": "—",
     "cc": "1,999",
     "highlights": [
       "P20 進階智能駕駛輔助＋DISTRONIC PLUS"
@@ -419,7 +417,7 @@
     }
   },
   "benz-glc43-amg-black-2026": {
-    "hp": "435",
+    "hp": "421",
     "torque": "51.0",
     "cc": "1,991",
     "highlights": [
@@ -537,13 +535,13 @@
         "Premium Connectivity 進階連線（依訂閱狀態）、OTA 無線軟體更新"
       ],
       "性能外觀": [
-        "Supercharger 超級充電支援、動能回收煞車、電子駐車煞車"
+        "動能回收煞車、電子駐車煞車"
       ]
     }
   },
   "benz-glc43-amg-coupe-white-2026": {
     "mileage": "—",
-    "hp": "435",
+    "hp": "421",
     "torque": "51.0",
     "cc": "1,991",
     "highlights": [
@@ -1071,7 +1069,7 @@
   },
   "benz-glc43-amg-black": {
     "mileage": "100",
-    "hp": "435",
+    "hp": "421",
     "torque": "51.0",
     "cc": "1,991",
     "highlights": [
