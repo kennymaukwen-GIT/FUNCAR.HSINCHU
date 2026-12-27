@@ -58,9 +58,9 @@
     }
   },
   "benz-glc300-coupe-white-2025": {
-    "hp": "281",
+    "hp": "258",
     "torque": "40.8",
-    "cc": "2,000",
+    "cc": "1,999",
     "highlights": [
       "P20 進階駕駛輔助＋DISTRONIC PLUS 主動跟車"
     ],
@@ -341,9 +341,9 @@
     }
   },
   "benz-e350-amg-2023": {
-    "hp": "—",
-    "torque": "—",
-    "cc": "1,999",
+    "hp": "299",
+    "torque": "40.8",
+    "cc": "1,991",
     "highlights": [
       "P20 進階智能駕駛輔助＋DISTRONIC PLUS"
     ],
@@ -621,8 +621,8 @@
     }
   },
   "benz-c180-coupe-amg-2021": {
-    "hp": "184",
-    "torque": "28.6",
+    "hp": "—",
+    "torque": "—",
     "cc": "1,497",
     "highlights": [
       "23P 智慧駕駛輔助",
