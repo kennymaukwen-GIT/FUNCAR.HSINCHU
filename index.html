@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400;500;600;700&family=Noto+Sans+TC:wght@200;300;400;500;600;700&family=Playfair+Display:wght@500;600;700&family=Noto+Serif+TC:wght@500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=108">
+<link rel="stylesheet" href="css/style.css?v=109">
   <!-- SEO metadata (auto) -->
   <link rel="canonical" href="https://www.funcar-hsinchu.com.tw/">
   <meta name="robots" content="index, follow">
@@ -64,8 +64,7 @@
 
 <!-- HERO -->
 <section class="hero">
-  <video class="hero-video" autoplay muted loop playsinline preload="auto" poster="images/hero/video-poster.jpg">
-    <source src="videos/hero-mobile.mp4" type="video/mp4" media="(max-width: 768px)">
+  <video class="hero-video" autoplay muted loop playsinline preload="auto">
     <source src="videos/hero.mp4" type="video/mp4">
   </video>
   <div class="hero-bg"></div>
@@ -91,11 +90,13 @@
 <section class="ways" id="finder">
   <div class="ways-in">
     <h2 class="ways-head">在新竹買外匯車、買中古車、賣車，貿鑫都有做</h2>
+    <p class="ways-tip">你想做哪一件事？點照片，看說明和下一步。</p>
     <div class="ways-grid">
 
-      <article class="way" id="buy-import">
-        <a class="way-top" href="import-guide.html"><img src="images/cars/benz/benz-glc43-black-2025/01.jpg" loading="lazy" alt="在新竹買外匯車：黑色 BENZ GLC 43 AMG"><h3>在新竹買外匯車</h3></a>
+      <details class="way" id="buy-import">
+        <summary class="way-top"><img src="images/cars/benz/benz-glc43-black-2025/01.jpg" loading="lazy" alt="在新竹買外匯車：黑色 BENZ GLC 43 AMG"><h3>在新竹買外匯車</h3><span class="way-row"><span class="way-sub">看現車、從日本韓國找車</span><span class="way-toggle"><span class="o">點開看</span><span class="c">收起</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span></span></summary>
         <p class="way-say">貿鑫國際車業 FUN CAR 專營進口外匯車（也叫平行輸入車），車源以日本、韓國為主，主要品牌賓士、BMW、保時捷、MINI。店裡沒有的，可以幫你代尋、代購指定車款。</p>
+        <p class="way-ask">想先看哪一個？點下面任一項</p>
         <ul class="way-list">
           <li><a href="inventory.html">新竹在店的外匯車、進口車現車</a></li>
           <li><a href="import-guide.html#sourcing">從日本、韓國找指定車款，怎麼進行</a></li>
@@ -103,11 +104,12 @@
           <li><a href="import-guide.html#trust">第一次買外匯車，可以先看什麼</a></li>
         </ul>
         <a class="btn btn-primary" href="import-guide.html">看怎麼買外匯車</a>
-      </article>
+      </details>
 
-      <article class="way" id="buy-used">
-        <a class="way-top" href="used-cars.html"><img src="images/hero/in-stock.jpg" loading="lazy" alt="在新竹買中古車、二手車：紅色保時捷 718 Cayman S"><h3>在新竹買中古車、二手車</h3></a>
+      <details class="way" id="buy-used">
+        <summary class="way-top"><img src="images/hero/in-stock.jpg" loading="lazy" alt="在新竹買中古車、二手車：紅色保時捷 718 Cayman S"><h3>在新竹買中古車、二手車</h3><span class="way-row"><span class="way-sub">看現車、找車、怎麼看車況</span><span class="way-toggle"><span class="o">點開看</span><span class="c">收起</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span></span></summary>
         <p class="way-say">貿鑫國際車業 FUN CAR 買賣各項國內二手車，進口車、國產車都有買賣。每一台在店車都有第三方 Goo 鑑定報告，客人可以看。</p>
+        <p class="way-ask">想先看哪一個？點下面任一項</p>
         <ul class="way-list">
           <li><a href="used-cars.html#stock">新竹在店的中古車、二手車現車</a></li>
           <li><a href="used-cars.html#check">怎麼確認不是事故車、泡水車</a></li>
@@ -115,11 +117,12 @@
           <li><a href="used-cars.html#trade">賣舊車、換下一台</a></li>
         </ul>
         <a class="btn btn-primary" href="used-cars.html">看怎麼買中古車</a>
-      </article>
+      </details>
 
-      <article class="way" id="sell">
-        <a class="way-top" href="services.html"><img src="images/hero/services.jpg" loading="lazy" alt="貿鑫國際車業 FUN CAR 新竹展間，停著白色 BMW 和白色賓士"><h3>在新竹賣車、找車行估車</h3></a>
+      <details class="way" id="sell">
+        <summary class="way-top"><img src="images/hero/services.jpg" loading="lazy" alt="貿鑫國際車業 FUN CAR 新竹展間，停著白色 BMW 和白色賓士"><h3>在新竹賣車、找車行估車</h3><span class="way-row"><span class="way-sub">估車準備、流程、換車</span><span class="way-toggle"><span class="o">點開看</span><span class="c">收起</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span></span></summary>
         <p class="way-say">貿鑫國際車業 FUN CAR 高價收購各式車輛，進口車、國產車都收。估價直接來電跟老闆談，也可以先傳里程、規格、車況給我們。</p>
+        <p class="way-ask">想先看哪一個？點下面任一項</p>
         <ul class="way-list">
           <li><a href="services.html#prepare">估車前要準備什麼資料</a></li>
           <li><a href="services.html#steps">收車流程：估價、簽約、過戶</a></li>
@@ -127,7 +130,7 @@
           <li><a href="services.html#records">貿鑫賣過哪些車</a></li>
         </ul>
         <a class="btn btn-primary" href="tel:0922782597">來電估車 0922-782-597</a>
-      </article>
+      </details>
 
     </div>
     <div class="ways-more">
@@ -609,7 +612,7 @@
 </footer>
 
 <script src="js/cars.js?v=25"></script>
-<script src="js/main.js?v=58"></script>
+<script src="js/main.js?v=59"></script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",

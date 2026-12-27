@@ -25,6 +25,15 @@ document.addEventListener('DOMContentLoaded', () => {
   backdrop && backdrop.addEventListener('click', closeMenu);
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeMenu(); });
 
+  // 首頁三張入口卡：從上方按鈕或 index.html#buy-import 這類網址進來時，自動拉開那一張
+  const openWay = (hash) => {
+    const card = /^#[\w-]+$/.test(hash) && document.querySelector(`details.way${hash}`);
+    if (card) card.open = true;
+  };
+  openWay(location.hash);
+  window.addEventListener('hashchange', () => openWay(location.hash));
+  document.querySelectorAll('.hero-actions a[href^="#"]').forEach(a => a.addEventListener('click', () => openWay(a.hash)));
+
   // Hero video: aggressive autoplay (muted) - retry on every loading milestone
   const heroVideo = document.querySelector('.hero-video');
   if (heroVideo) {

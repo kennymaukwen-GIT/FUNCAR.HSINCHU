@@ -2272,24 +2272,37 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
 /* 首頁總入口：買外匯車、買中古車、賣車估車 */
 .ways { background: #000; padding: 56px 20px 48px; scroll-margin-top: 60px; }
 .ways-in { max-width: 1400px; margin: 0 auto; }
-.ways-head { font-weight: 300; font-size: clamp(24px, 4vw, 36px); line-height: 1.4; margin-bottom: 24px; }
-.ways-grid { display: grid; gap: 20px; }
-.way { display: flex; flex-direction: column; border: 1px solid rgba(255,255,255,.10); border-radius: 24px; overflow: hidden; background: linear-gradient(160deg, #1a1c21 0%, #0d0e11 100%); scroll-margin-top: 76px; }
-.way-top { position: relative; display: block; overflow: hidden; aspect-ratio: 16 / 9; color: #fff; }
+.ways-head { font-weight: 300; font-size: clamp(24px, 4vw, 36px); line-height: 1.4; margin-bottom: 8px; }
+.ways-tip { margin-bottom: 22px; font-size: 16px; line-height: 1.7; color: var(--text-secondary); }
+.ways-grid { display: grid; gap: 20px; align-items: start; }
+/* 三張入口卡：平常收合只看到照片，點了才往下拉出文字。收合時的大小和舊版三格入口相同（一個螢幕放三張） */
+.way { position: relative; border-radius: 24px; overflow: hidden; background: linear-gradient(160deg, #1a1c21 0%, #0d0e11 100%); scroll-margin-top: 76px; }
+.way::after { content: ''; position: absolute; inset: 0; border: 1px solid rgba(255,255,255,.10); border-radius: 24px; pointer-events: none; z-index: 2; }
+.way-top { position: relative; display: block; overflow: hidden; height: calc((100vh - 80px) / 3); min-height: 150px; color: #fff; cursor: pointer; list-style: none; }
+.way-top::-webkit-details-marker { display: none; }
+.way-top:focus-visible { outline: 3px solid #fff; outline-offset: -5px; border-radius: 24px; }
 .way-top img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.way-top::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,.05) 30%, rgba(0,0,0,.78) 100%); }
-.way-top h3 { position: absolute; z-index: 1; left: 22px; right: 22px; bottom: 16px; font-size: 25px; font-weight: 600; letter-spacing: 1px; line-height: 1.35; }
+.way-top::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,0) 25%, rgba(0,0,0,.55) 62%, rgba(0,0,0,.88) 100%); }
+.way-top h3 { position: absolute; z-index: 1; left: 20px; right: 20px; bottom: 66px; font-size: 24px; font-weight: 600; letter-spacing: 1px; line-height: 1.35; }
+.way-row { position: absolute; z-index: 1; left: 20px; right: 16px; bottom: 16px; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.way-sub { font-size: 14.5px; line-height: 1.4; color: rgba(255,255,255,.9); }
+.way-toggle { flex: none; display: flex; align-items: center; gap: 6px; height: 40px; padding: 0 14px 0 16px; border: 1px solid #fff; border-radius: 12px; color: #fff; font-size: 15px; font-weight: 500; white-space: nowrap; }
+.way-toggle svg { transition: transform .3s; }
+.way[open] .way-toggle svg { transform: rotate(180deg); }
+.way-toggle .c, .way[open] .way-toggle .o { display: none; }
+.way[open] .way-toggle .c { display: inline; }
+.way-ask { margin: 14px 22px 0; padding-top: 14px; border-top: 1px solid rgba(255,255,255,.16); font-size: 14px; color: var(--text-secondary); }
 .way-say { padding: 18px 22px 6px; color: var(--text-primary); line-height: 1.85; font-size: 15.5px; }
-.way-list { list-style: none; margin: 0 22px; padding: 0; flex: 1; }
+.way-list { list-style: none; margin: 0 22px; padding: 0; }
 .way-list a { display: flex; justify-content: space-between; align-items: center; gap: 12px; min-height: 52px; padding: 12px 0; border-top: 1px solid rgba(255,255,255,.10); color: #fff; font-size: 16px; line-height: 1.5; }
 .way-list li:first-child a { border-top: 0; }
 .way-list a::after { content: '→'; color: var(--accent-hover); flex: none; }
 .way-list a:hover { color: var(--band); }
-.way .btn { margin: 14px 22px 22px; text-align: center; }
+.way .btn { display: block; margin: 14px 22px 22px; text-align: center; }
 .ways-ask { margin-top: 26px; color: var(--text-secondary); line-height: 1.9; font-size: 15px; }
 .ways-ask a { color: #fff; text-decoration: underline; text-underline-offset: 3px; }
 .hero-actions.three { flex-wrap: wrap; justify-content: center; }
-@media (min-width: 900px) { .ways { padding: 64px 40px 56px; } .ways-grid { grid-template-columns: repeat(3, 1fr); gap: 24px; } .way-top { aspect-ratio: 4 / 3; } .way-top h3 { font-size: 27px; } }
+@media (min-width: 900px) { .ways { padding: 64px 40px 56px; } .ways-grid { grid-template-columns: repeat(3, 1fr); gap: 24px; } .way-top { height: auto; aspect-ratio: 3 / 4; } .way-top h3 { left: 24px; right: 24px; bottom: 78px; font-size: 26px; } .way-row { left: 24px; right: 20px; bottom: 22px; } }
 .ways-more { display: grid; gap: 16px; margin-top: 20px; }
 .more-tile { position: relative; display: flex; align-items: flex-end; min-height: 128px; border: 1px solid rgba(255,255,255,.10); border-radius: 20px; overflow: hidden; color: #fff; }
 .more-tile img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
@@ -2306,7 +2319,7 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
 .ticker-sec.inner .section-title { font-size: clamp(23px, 3.2vw, 34px); line-height: 1.4; }
 /* 標題只在標點後換行，不把詞拆開 */
 .ways-head, .way-top h3, .ticker-sec.inner .section-title { word-break: keep-all; overflow-wrap: anywhere; }
-@media (min-width: 900px) and (max-width: 1199px) { .way-top h3 { font-size: 24px; } }
+@media (min-width: 900px) and (max-width: 1199px) { .way-top h3 { bottom: 100px; font-size: 22px; } .way-row { flex-direction: column; align-items: flex-start; bottom: 18px; } }
 /* 手機橫放：三個按鈕排一排，不壓到箭頭和標誌 */
 @media (max-height: 480px) { .hero-scroll { display: none; } .hero-actions.three { flex-direction: row; flex-wrap: nowrap; } .hero-actions.three .btn { width: auto; } }
 /* 開啟「減少動態效果」時仍維持一排可滑動，不要疊成一長串 */
