@@ -3,9 +3,16 @@
 純靜態網站（HTML + CSS + JS），推到 `main` 後 Vercel 自動部署到 https://www.funcar-hsinchu.com.tw/ 。
 資料夾結構與新增車輛的完整步驟見 README.md。
 
+## 車輛資料和照片由 firstglance 後台管理（負責人指示，2026-12-30 起）
+
+- **Claude 不可直接修改車輛資料和車輛照片**，本檔和 README 其他段落提到的上架、下架、改價、標已售出、換照片步驟都以這一條為準。
+- 不改的檔案：`js/cars.js`、`data/equipment.json`、`images/cars/` 底下的照片。車子的資料有錯，告訴負責人，請他到 firstglance 後台改。
+- 官網的其他文字和版面照舊由 Claude 處理。改完仍要執行 `node build-seo.js`（它只讀車輛資料，重新產生網頁）。
+- 後台可能隨時更新網站，改檔和推送前先 `git fetch origin main` 並合併最新內容；自動產生的檔案有衝突時，合併後重新執行 `node build-seo.js`。
+
 ## 修改網站的固定流程
 
-1. 車輛資料只改 `js/cars.js`；車頁的馬力、扭力、排氣量、重點配備與完整配備清單改 `data/equipment.json`（以車輛 id 對應，沒有資料的車會顯示一般規格表）。里程以 `js/cars.js` 為準。照片放 `images/cars/<品牌>/<車輛id>/`，依顯示順序命名 `01.jpg`、`02.jpg`…，`01.jpg` 是封面。
+1. （車輛資料和照片由後台管理，見上一段）資料放在 `js/cars.js`；車頁的馬力、扭力、排氣量、重點配備與完整配備清單在 `data/equipment.json`（以車輛 id 對應，沒有資料的車會顯示一般規格表）。里程以 `js/cars.js` 為準。照片放 `images/cars/<品牌>/<車輛id>/`，依顯示順序命名 `01.jpg`、`02.jpg`…，`01.jpg` 是封面。
 2. 改完執行 `node build-seo.js`。它會更新列表頁車卡、`cars/<id>.html` 車輛靜態頁、關於頁的公司資料表、`sitemap.xml`、`llms.txt`、`inventory.json`。
    - 不要手動修改 `cars/` 底下的 HTML、`sitemap.xml`、`llms.txt`、`inventory.json`，下次建置會被覆蓋。
    - `data/lastmod.json` 記每個網址的最後修改日期，由程式自動更新（內容有變才換日期），要一起提交，不要刪。
@@ -16,7 +23,7 @@
 
 ## 上線方式（網站負責人已同意）
 
-- **日常小改動直接推 `main`**：車輛上架、下架、改價格、標已售出、換照片、改公司資料、修錯字。測試通過就推。
+- **日常小改動直接推 `main`**：改公司資料、修錯字。測試通過就推。
 - **大改動先推分支、開 PR**：改版面或樣式、改 `js/main.js` 或 `build-seo.js` 的邏輯、大範圍 SEO 調整、新增頁面、改 `vercel.json`。等 Vercel 預覽網址給負責人確認後才合併。
 - 不確定屬於哪一類時，當作大改動處理。
 
