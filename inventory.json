@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-27",
+  "updated": "2026-12-30",
   "dealer": {
     "name": "FUN CAR 貿鑫國際車業",
     "legalName": "貿鑫國際有限公司",
@@ -24,6 +24,31 @@
   },
   "priceNote": "價格為「電洽」的車輛請來電洽詢。",
   "cars": [
+    {
+      "id": "volvo-xc90-b5",
+      "url": "https://www.funcar-hsinchu.com.tw/cars/volvo-xc90-b5.html",
+      "status": "in-stock",
+      "brand": null,
+      "name": "Volvo XC90 B5",
+      "year": "2021",
+      "mileage": "47,000 公里",
+      "mileageKm": 47000,
+      "exteriorColor": "黑",
+      "transmission": null,
+      "fuel": null,
+      "origin": "總代理",
+      "location": "新竹",
+      "price": "電洽",
+      "images": [
+        "https://www.funcar-hsinchu.com.tw/images/cars/other/volvo-xc90-b5/01.jpg",
+        "https://www.funcar-hsinchu.com.tw/images/cars/other/volvo-xc90-b5/02.jpg",
+        "https://www.funcar-hsinchu.com.tw/images/cars/other/volvo-xc90-b5/03.jpg",
+        "https://www.funcar-hsinchu.com.tw/images/cars/other/volvo-xc90-b5/04.jpg",
+        "https://www.funcar-hsinchu.com.tw/images/cars/other/volvo-xc90-b5/05.jpg",
+        "https://www.funcar-hsinchu.com.tw/images/cars/other/volvo-xc90-b5/06.jpg",
+        "https://www.funcar-hsinchu.com.tw/images/cars/other/volvo-xc90-b5/07.jpg"
+      ]
+    },
     {
       "id": "benz-gla250-amg-2015",
       "url": "https://www.funcar-hsinchu.com.tw/cars/benz-gla250-amg-2015.html",

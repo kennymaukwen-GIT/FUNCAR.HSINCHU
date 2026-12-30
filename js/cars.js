@@ -21,6 +21,19 @@ const CARS = [
   // ============ 在店車款 ============
 
   {
+    id: 'volvo-xc90-b5',
+    status: 'in-stock',
+    brand: 'other',
+    title: 'Volvo XC90 B5',
+    subtitle: '',
+    folder: 'cars/other/volvo-xc90-b5',
+    photos: ['01.jpg', '02.jpg', '03.jpg', '04.jpg', '05.jpg', '06.jpg', '07.jpg'],
+    specs: { year: '2021', mileage: '47,000 公里', transmission: '—', fuel: '—', location: '新竹', origin: '總代理', exteriorColor: '黑', interiorColor: '黑', condition: '國內中古車' },
+    price: '電洽',
+    fbUrl: 'https://www.facebook.com/share/p/1Ca3ry7Hk3/',
+  },
+
+  {
     id: 'benz-gla250-amg-2015',
     status: 'in-stock',
     brand: 'benz',
@@ -406,6 +419,8 @@ const CARS = [
     fbUrl: 'https://www.facebook.com/share/p/1c7mLEjkLF/',
   },
 
+  // ============ 已售車款 ============
+
   {
     id: 'mini-clubman-untold-2024',
     status: 'sold',
@@ -495,8 +510,6 @@ const CARS = [
     },
     price: '電洽',
   },
-
-  // ============ 已售車款 ============
 
   {
     id: 'mini-clubman-jcw-all4-2024',
@@ -893,7 +906,6 @@ const CARS = [
     },
     price: '接受預訂',
   },
-
 ];
 
 // ============================================

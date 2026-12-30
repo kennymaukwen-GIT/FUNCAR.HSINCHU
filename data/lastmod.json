@@ -1,7 +1,7 @@
 {
  "/": {
-  "hash": "a0e689ae0170",
-  "date": "2026-12-27"
+  "hash": "38b0f445cdf1",
+  "date": "2026-12-30"
  },
  "about.html": {
   "hash": "c83f00ebe706",
@@ -207,9 +207,13 @@
   "hash": "4d57abcf8f92",
   "date": "2026-12-27"
  },
+ "cars/volvo-xc90-b5.html": {
+  "hash": "b470536fcba9",
+  "date": "2026-12-30"
+ },
  "en/": {
-  "hash": "25334c058ad7",
-  "date": "2026-12-27"
+  "hash": "8b4cffb85b0c",
+  "date": "2026-12-30"
  },
  "en/buying-a-car-in-taiwan.html": {
   "hash": "24d8efa2011a",
@@ -220,16 +224,16 @@
   "date": "2026-12-27"
  },
  "import-guide.html": {
-  "hash": "759238a1dfce",
-  "date": "2026-12-27"
+  "hash": "805a4b624872",
+  "date": "2026-12-30"
  },
  "inventory.html": {
-  "hash": "84e9dc840b6a",
-  "date": "2026-12-27"
+  "hash": "f98494efddf6",
+  "date": "2026-12-30"
  },
  "inventory.json": {
-  "hash": "c20f12ac7219",
-  "date": "2026-12-27"
+  "hash": "618b02a745f1",
+  "date": "2026-12-30"
  },
  "maintenance.html": {
   "hash": "15d7c7d231a7",
@@ -288,7 +292,7 @@
   "date": "2026-12-27"
  },
  "used-cars.html": {
-  "hash": "5cef81132762",
-  "date": "2026-12-25"
+  "hash": "dea59041d09a",
+  "date": "2026-12-30"
  }
 }
